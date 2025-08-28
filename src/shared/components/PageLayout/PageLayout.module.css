@@ -1,0 +1,16 @@
+
+.container {
+    width: 1440px;
+    /* padding: 0 40px; */
+    margin: 75px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+/* 
+.container {
+    width: 1440px;
+    padding: 0 40px;
+    margin: 0 auto;
+} */
