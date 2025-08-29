@@ -1,0 +1,34 @@
+.wrapper {
+    display: flex;
+}
+
+.title {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 56%;
+    color: #000;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 218px;
+}
+
+.text {
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 125%;
+    color: #737373;
+
+    margin-top: 10px ;
+    max-width: 475px;
+}
+.img{
+    margin-top: 117px;
+    margin-left: 94px;
+    width: 301px;
+    height: 460px;
+}
+.wrappertext{
+    margin-left: 44px;
+}

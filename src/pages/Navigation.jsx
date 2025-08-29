@@ -11,11 +11,14 @@ import OrdersPage from "./OrdersPage/OrdersPage";
 import CustomersPage from "./CustomersPage/CustomersPage";
 import AdminsPage from "./AdminsPage/AdminsPage";
 
+import NotFoundPage from "./NotFoundPage/NotFoundPage";
+
 const Navigation = ()=> {
     return (
         <Routes>
             <Route element={<PublicRoute />}>
                 <Route path="/" element={<LoginPage />} />
+                <Route path="*" element={<NotFoundPage />} />
             </Route>
             <Route element={<PrivateRoute />}>
                 <Route path="/dashboard" element={<DashboardPage />} />

@@ -1,0 +1,48 @@
+.wrapper {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 127%;
+    color: #000;
+
+    width: 244px;
+    padding-left: 25px;
+    padding-top: 28px ;
+    border-right: 1px solid #ddd;
+    height: 100vh;
+    /* панель на всю висоту */
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    /* вертикально */
+    gap: 30px;
+    /* відстань між пунктами */
+}
+
+.link {
+    display: flex;
+    /* іконка + текст в рядок */
+    align-items: center;
+    /* по центру */
+    gap: 18px;
+    /* відстань між іконкою та текстом */
+    font-size: 16px;
+    color: #000;
+    text-decoration: none;
+}
+
+.link:hover {
+    font-weight: 500;
+}
+
+.link svg {
+    width: 24px;
+    height: 24px;
+}
+
+.title {
+    width: 97px;
+    height: 54px;
+}

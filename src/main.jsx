@@ -7,6 +7,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "./redux/store.js";
 
 import App from "./modules/App.jsx";
+import "./shared/styles/style.css";
 
 createRoot(document.getElementById("root")).render(
   // <StrictMode>
