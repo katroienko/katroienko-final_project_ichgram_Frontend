@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 
 import Header from "./Header/Header";
 import Navigation from "../pages/Navigation";
+import Footer from "./Footer/Footer";
 
 import { getCurrent } from "../redux/auth/auth-thunks";
 
@@ -21,7 +22,10 @@ function App() {
   return (
     <>
       <Header />
-      <Navigation />
+      <main className="main">
+        <Navigation />
+      </main>
+      <Footer />
     </>
   );
 }

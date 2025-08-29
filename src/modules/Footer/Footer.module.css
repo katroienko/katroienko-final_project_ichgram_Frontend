@@ -1,9 +1,10 @@
 .footer {
     height: 158px;
-    width: 1435px;
+    width: 100%;
+    max-width: 1435px;
     border: 2px solid black;
-
-
+    margin: 0 auto;
+    margin-top: auto;
 }
 
 .menu {

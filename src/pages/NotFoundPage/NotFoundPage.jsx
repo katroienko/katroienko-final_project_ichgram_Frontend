@@ -24,7 +24,7 @@ function NotFoundPage() {
         </div>
 
       </div>
-      <Footer />
+      {/* <Footer /> */}
     </PageLayout>
   )
 }
