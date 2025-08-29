@@ -1,20 +1,20 @@
 import Login from "../../modules/Login/Login";
 import PageLayout from "../../shared/components/PageLayout/PageLayout";
 import frame from '../../assets/pictures/Frame.png'
+import styles from "./LoginPage.module.css"
 
 const LoginPage = () => {
   return (
-    <div
-
-    >
-      <PageLayout>
-        <div>
+    <PageLayout>
+      <div className={styles.wrapperLogin}>
+        <div >
           <img src={frame} alt="Frame" />
         </div>
-
         <Login />
-      </PageLayout>
-    </div>
+      </div>
+
+    </PageLayout>
+
   );
 };
 

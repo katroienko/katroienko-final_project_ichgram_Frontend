@@ -17,6 +17,7 @@ const box = {
   borderRadius: "10px",
   border: "1px solid #e5e7eb",
   background: "#fff",
+  marginLeft: 32,
 };
 
 const msg = {
