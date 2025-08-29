@@ -18,7 +18,9 @@ const PageLayout = ({ title, description, children }) => {
     }
   }, [title, description]);
 
-  return <div className={styles.container}>{children}</div>;
+  return <div className={styles.container}> <main className="main">
+        {children}
+      </main></div>;
 };
 
 export default PageLayout;
