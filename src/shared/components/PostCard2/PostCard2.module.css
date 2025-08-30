@@ -3,5 +3,12 @@
     max-width: 404px;
     /* border-bottom: 0.86px solid #dbdbdb; */
     /* width: 404px; */
-    max-height: 716px;
+   height: 716px;
+   width: 404px;
+
+}
+
+.postImage{
+    width: 402px;
+    height: 503px;
 }

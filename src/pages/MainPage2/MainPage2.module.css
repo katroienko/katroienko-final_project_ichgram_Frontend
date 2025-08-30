@@ -1,11 +1,18 @@
 .container{
     display: flex;
     justify-content: center;
-    align-items: center ;
+    /* align-items: center ; */
 }
 
 .postsGrid{
+    margin-left: 77px;
+    /* width: 1195px; */
+    
+    border: 2px solid red;
+    
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    /* grid-template-columns: repeat(auto-fit, minmax(404px, 1fr)); */
+    column-gap: 16px;  
+    grid-template-columns: repeat(2, 404px);
 
 }

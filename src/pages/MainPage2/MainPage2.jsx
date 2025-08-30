@@ -12,7 +12,7 @@ function MainPage2() {
      const [posts] = useState([
     {
       id: 1,
-      image: '/api/placeholder/300/400',
+      image: 'public/trees.jpg',
       user: {
         avatar: '/api/placeholder/40/40',
         name: 'john_doe',
@@ -24,7 +24,7 @@ function MainPage2() {
     },
     {
       id: 2,
-      image: '/api/placeholder/300/400',
+      image: 'public/trees.jpg',
       user: {
         avatar: '/api/placeholder/40/40',
         name: 'nature_lover',
@@ -36,7 +36,7 @@ function MainPage2() {
     },
     {
       id: 3,
-      image: '/api/placeholder/300/400',
+      image: 'public/trees.jpg',
       user: {
         avatar: '/api/placeholder/40/40',
         name: 'photo_artist',
@@ -48,7 +48,7 @@ function MainPage2() {
     },
     {
       id: 4,
-      image: '/api/placeholder/300/400',
+      image: 'public/trees.jpg',
       user: {
         avatar: '/api/placeholder/40/40',
         name: 'travel_gram',
