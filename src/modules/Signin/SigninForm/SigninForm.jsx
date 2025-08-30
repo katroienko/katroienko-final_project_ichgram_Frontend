@@ -1,0 +1,156 @@
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+
+import signinSchema from "./signinSchema";
+import styles from "./Signin.module.css";
+
+
+
+const SigninForm = ({ submitForm, loading = false }) => {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(signinSchema),
+  });
+
+  const onSubmit = (values) => {
+    submitForm(values);
+    reset();
+  };
+
+  return (
+    <div className={styles.wrapper}>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        {/* Email */}
+        <label className={styles.label}>
+          <input placeholder="Email"
+            className={styles.input}
+            type="email"
+            autoComplete="email"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            {...register("email")}
+          />
+        </label>
+        {errors.email && (
+          <div id="email-error" className={styles.error}>
+            {errors.email.message}
+          </div>
+        )}
+        <label htmlFor="" className={styles.label}>
+          <input placeholder="Full Name"
+            className={styles.input}
+            type="name"
+            autoComplete="current-password"
+            aria-invalid={!!errors.password}
+            aria-describedby={errors.password ? "password-error" : undefined}
+            {...register("password")}
+          />
+        </label>
+        <label htmlFor="" className={styles.label}>
+          <input placeholder="User name"
+            className={styles.input}
+            type="username"
+            autoComplete="current-password"
+            aria-invalid={!!errors.password}
+            aria-describedby={errors.password ? "password-error" : undefined}
+            {...register("password")}
+          />
+        </label>
+        {/* Password */}
+        <label className={styles.label}>
+          <input placeholder="Password"
+            className={styles.input}
+            type="password"
+            autoComplete="current-password"
+            aria-invalid={!!errors.password}
+            aria-describedby={errors.password ? "password-error" : undefined}
+            {...register("password")}
+          />
+        </label>
+        {errors.password && (
+          <div id="password-error" className={styles.error}>
+            {errors.password.message}
+          </div>
+        )}
+        <div >People who use our service may have uploaded your contact information to Instagram.Learn More </div>
+        <div>By signing up, you agree to our Terms, Privacy, Policy and Cookies Policy. </div>
+        <button
+          type="submit"
+          className={styles.button}
+          disabled={loading}
+          aria-busy={loading}
+        >
+          {loading ? "Signing in…" : "Login"}
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default SigninForm;
+
+
+// import { useForm } from "react-hook-form";
+// import { yupResolver } from "@hookform/resolvers/yup";
+
+// import TextField from "@mui/material/TextField";
+// import Button from "@mui/material/Button";
+
+// import loginSchema from "./loginSchema";
+
+// import styles from './LoginForm.module.css'
+
+// const LoginForm = ({ submitForm, loading }) => {
+//   const {
+//     register,
+//     handleSubmit,
+//     reset,
+//     formState: { errors },
+//   } = useForm({
+//     resolver: yupResolver(loginSchema),
+//   });
+
+//   const onSubmit = (values) => {
+//     submitForm(values);
+//     reset();
+//   };
+
+//   return (
+//     <form onSubmit={handleSubmit(onSubmit)}>
+//       <TextField
+//         error={errors.email}
+//         helperText={errors.email?.message}
+//         {...register("email")}
+//         label="email"
+//         variant="filled"
+//         fullWidth
+//         sx={{ marginBottom: "15px" }}
+//       />
+//       <TextField
+//         error={errors.password}
+//         helperText={errors.password?.message}
+//         {...register("password")}
+//         label="password"
+//         type="password"
+//         variant="filled"
+//         fullWidth
+//         sx={{ marginBottom: "15px" }}
+//       />
+//       <Button
+//         loading={loading}
+//         type="submit"
+//         fullWidth
+//         variant="contained"
+//         loadingPosition="start"
+//       >
+//         Login
+//       </Button>
+//     </form>
+//   );
+// };
+
+// export default LoginForm;

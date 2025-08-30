@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 
 import Error from "../../shared/components/Error/Error";
-import LoginForm from "./LoginForm/LoginForm";
+import LoginForm from "../Login/LoginForm/LoginForm";
 
 import { selectAuth } from "../../redux/auth/auth-selectors";
 import { login, loginWithGoogle } from "../../redux/auth/auth-thunks";
