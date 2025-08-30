@@ -59,7 +59,9 @@ const MainPage = () => {
   return (
     <PageLayout title="Main" description="Main feed page">
       <div className={styles.container}>
-        <Sidebar />
+        <div>
+          <Sidebar />
+        </div>
         <main className={styles.mainContent}>
           <div className={styles.postsGrid}>
             {posts.map(post => (
@@ -69,7 +71,7 @@ const MainPage = () => {
           <div className={styles.endMessage}>
             <div className={styles.endIcon}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" stroke="currentColor" strokeWidth="2"/>
+                <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" stroke="currentColor" strokeWidth="2" />
               </svg>
             </div>
             <p>You've seen all the updates</p>

@@ -1,0 +1,7 @@
+.postCard {
+    border: black, 2px solid;
+    max-width: 404px;
+    /* border-bottom: 0.86px solid #dbdbdb; */
+    /* width: 404px; */
+    max-height: 716px;
+}
