@@ -14,7 +14,7 @@ import { verifyUserApi, getGoogleLoginLinkApi } from "../../shared/api/auth-api"
 const box = {
   width: "300px",
   padding: "15px",
-  borderRadius: "10px",
+  borderRadius: "1px",
   border: "1px solid #e5e7eb",
   background: "#fff",
   marginLeft: 32,

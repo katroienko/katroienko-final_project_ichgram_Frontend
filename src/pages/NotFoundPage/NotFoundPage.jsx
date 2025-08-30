@@ -1,6 +1,6 @@
 import PageLayout from "../../shared/components/PageLayout/PageLayout"
 import frame from '../../assets/pictures/Frame.png'
-import Footer from "../../modules/Footer/Footer"
+
 
 import styles from './NotFoundPage.module.css'
 import Sidebar from "../../shared/components/Sidebar/Sidebar"
@@ -24,7 +24,7 @@ function NotFoundPage() {
         </div>
 
       </div>
-      {/* <Footer /> */}
+    
     </PageLayout>
   )
 }

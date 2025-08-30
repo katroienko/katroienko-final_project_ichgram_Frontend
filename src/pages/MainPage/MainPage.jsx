@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import PageLayout from '../../shared/components/PageLayout/PageLayout';
-import Sidebar from './components/Sidebar/Sidebar';
+import Sidebar from './components/Sidebar/Sidebar1';
 import PostCard from './components/PostCard/PostCard';
 import styles from './MainPage.module.css';
 

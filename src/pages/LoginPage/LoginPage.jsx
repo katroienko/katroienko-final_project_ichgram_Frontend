@@ -5,7 +5,7 @@ import styles from "./LoginPage.module.css"
 
 const LoginPage = () => {
   return (
-    <PageLayout>
+    <PageLayout title="Login page" description="Login page">
       <div className={styles.wrapperLogin}>
         <div >
           <img src={frame} alt="Frame" />

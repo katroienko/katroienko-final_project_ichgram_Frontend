@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import { Home, Search, Compass, MessageCircle, Heart, PlusSquare, User } from "lucide-react";
 import Ichgram from "../ichgram/ichgram";
-import MainPage from "../../../pages/MainPage/MainPage";
+// import MainPage from "../../../pages/MainPage/MainPage";
 
 import styles from "./Sidebar.module.css";
 
 function Sidebar() {
   return (
     <aside className={styles.wrapper}>
-        <Ichgram/>
-        {/* <div className={styles.title}>ichgram</div> */}
+      <div>
+        <Ichgram width={97} height={55} />
+      </div>
+
       <nav className={styles.menu}>
         <Link className={styles.link} to="/"><Home /> <span>Home</span></Link>
         <Link className={styles.link} to="/search"><Search /> <span>Search</span></Link>

@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
 import signinSchema from "./signinSchema";
-import styles from "./Signin.module.css";
+import styles from "./SigninForm.module.css";
 
 
 
@@ -76,8 +76,11 @@ const SigninForm = ({ submitForm, loading = false }) => {
             {errors.password.message}
           </div>
         )}
-        <div >People who use our service may have uploaded your contact information to Instagram.Learn More </div>
-        <div>By signing up, you agree to our Terms, Privacy, Policy and Cookies Policy. </div>
+        <div className={styles.info}>
+          <div className={styles.info1}>People who use our service may have uploaded your contact information to Instagram.Learn More </div>
+          <div>By signing up, you agree to our Terms, Privacy, Policy and Cookies Policy. </div>
+        </div>
+
         <button
           type="submit"
           className={styles.button}

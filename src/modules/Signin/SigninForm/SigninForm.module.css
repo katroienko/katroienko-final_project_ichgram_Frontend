@@ -1,0 +1,46 @@
+/* .wrapper { */
+/* width: 100%;        */
+/* розтягнути контейнер */
+/* } */
+
+/* .form { */
+/* width: 100%;        */
+/* розтягнути форму */
+/* } */
+
+.label {
+    /* display: block; */
+    /* width: 100%;       */
+    /* розтягнути label */
+}
+
+.input {
+    display: block;
+    width: 100%;
+    /* розтягнути input */
+    /* box-sizing: border-box;  */
+    /* враховувати padding у ширині */
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    width: 268px;
+    height: 38px;
+    background: #fafafa;
+    margin-bottom: 6px;
+    padding: 8px;
+}
+
+.info {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 133%;
+    text-align: center;
+    color: #737373;
+
+    margin-top: 27px;
+    margin-bottom: 27px;
+}
+
+.info1{
+    margin-bottom: 18px;
+}
