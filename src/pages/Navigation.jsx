@@ -14,6 +14,8 @@ import MainPage from "./MainPage/MainPage";
 import NotFoundPage from "./NotFoundPage/NotFoundPage";
 import SigninPage from "./SigninPage/SigninPage";
 import MainPage2 from "./MainPage2/MainPage2";
+import InterestPage from "./InterestPage/InterestPage";
+import OtherProfilePage from "./OtherProfilePage/OtherProfilePage";
 
 const Navigation = ()=> {
     return (
@@ -24,6 +26,8 @@ const Navigation = ()=> {
                 <Route path="*" element={<NotFoundPage />} />
                 <Route path="/main" element={<MainPage />} />
                 <Route path="/main2" element={<MainPage2 />} />
+                <Route path="/interst" element={<InterestPage />} />
+                <Route path="/otherprofile" element={<OtherProfilePage />} />
             </Route>
             <Route element={<PrivateRoute />}>
                 <Route path="/dashboard" element={<DashboardPage />} />

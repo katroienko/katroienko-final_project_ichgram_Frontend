@@ -1,0 +1,30 @@
+.interstsGalleryWrapper{
+     display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card{
+    min-width: 308px;
+    min-height: 308px;
+}
+
+@media (max-width: 900px) {
+  .interstsGalleryWrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .interstsGalleryWrapper {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+}
