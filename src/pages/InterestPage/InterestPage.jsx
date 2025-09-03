@@ -6,11 +6,11 @@ import styles from './InterestPage.module.css'
 function InterestPage() {
     return (
         <PageLayout title="Page of interests" description="intersts page">
-            <Sidebar/>
+            <Sidebar />
             <div className={styles.interstWrapper}>
-                <InterestsGalery/>
+                <InterestsGalery />
             </div>
-        </PageLayout>
+         </PageLayout >
     )
 }
 

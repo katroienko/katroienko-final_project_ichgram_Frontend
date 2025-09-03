@@ -1,0 +1,56 @@
+.infoWrapper {
+    margin-left: 182px;
+}
+
+.info {
+    display: flex;
+    margin-top: 32px;
+}
+.infoMain{
+    margin-left: 91px;
+    margin-bottom: 76px;
+}
+
+.infoCount{
+    display: flex;
+    gap: 65px;
+
+    margin-top: 21px;
+    padding-bottom: 20px;
+}
+
+.infoCount p {
+
+}
+
+.infoCount span {
+  font-weight: bold;   /* робимо цифри жирними */
+  margin-right: 4px;   /* маленький відступ між цифрою і текстом */
+}
+
+.infoButtons {
+    /* margin-left: 91px; */
+    display: flex;
+    /* justify-content: center; */
+    /* align-items: center; */
+
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 126%;
+    color: #000;
+}
+
+.btn {
+    width: 132px;
+    margin-left: 20px;
+    margin-right: 6px;
+}
+
+.btnMessage {
+    width: 190px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+
+}
