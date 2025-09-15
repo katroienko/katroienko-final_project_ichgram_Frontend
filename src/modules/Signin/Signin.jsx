@@ -75,7 +75,7 @@ const Signin = () => {
         from your friends.</h2>
         <SigninForm submitForm={submitForm} loading={loading} />
         <Button onClick={getGoogleLoginLink} disabled={loading}  className={styles.btn}>
-          Login / Sign in with Google
+           Sign in / Login  in with Google
         </Button>
         {/* <button
           type="button"
@@ -85,6 +85,7 @@ const Signin = () => {
         >
           Login / Sign in with Google
         </button> */}
+        {/* тут не вірна логіка треба щоб був роут на реєстрацію з логіном */}
         <Button onClick={getGoogleLoginLink} disabled={loading}  className={styles.btn} >
           Sign in with email
         </Button >

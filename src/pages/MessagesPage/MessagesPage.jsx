@@ -6,7 +6,7 @@ import styles from "./MessagesPage.module.css"
 
 function MessagesPage() {
     return (
-        <PageLayout>
+        <PageLayout title="Messages Page" description="MessagesPage">
             <Sidebar />
             <div className={styles.wrapper}>
 
