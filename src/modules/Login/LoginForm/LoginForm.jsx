@@ -1,6 +1,8 @@
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
+import Button from "../../../shared/components/Button/Button";
+
 import loginSchema from "./loginSchema";
 import styles from "./LoginForm.module.css";
 
@@ -22,9 +24,7 @@ const LoginForm = ({ submitForm, loading = false }) => {
   return (
     <div className={styles.wrapper}>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        {/* Email */}
         <label className={styles.label}>
-          <span>Email</span>
           <input
             className={styles.input}
             type="email"
@@ -32,6 +32,7 @@ const LoginForm = ({ submitForm, loading = false }) => {
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "email-error" : undefined}
             {...register("email")}
+            placeholder="Email"
           />
         </label>
         {errors.email && (
@@ -42,7 +43,6 @@ const LoginForm = ({ submitForm, loading = false }) => {
 
         {/* Password */}
         <label className={styles.label}>
-          <span>Password</span>
           <input
             className={styles.input}
             type="password"
@@ -50,6 +50,7 @@ const LoginForm = ({ submitForm, loading = false }) => {
             aria-invalid={!!errors.password}
             aria-describedby={errors.password ? "password-error" : undefined}
             {...register("password")}
+            placeholder="Password"
           />
         </label>
         {errors.password && (
@@ -58,14 +59,19 @@ const LoginForm = ({ submitForm, loading = false }) => {
           </div>
         )}
 
-        <button
+        <Button
           type="submit"
           className={styles.button}
           disabled={loading}
           aria-busy={loading}
         >
-          {loading ? "Signing in…" : "Login"}
-        </button>
+          {loading ? "Signing in…" : "Log in"}
+        </Button>
+        <div className={styles.divider}>
+          <span>OR</span>
+        </div>
+        <p className={styles.message2}>Forgot password?</p>
+
       </form>
     </div>
   );

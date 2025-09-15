@@ -1,0 +1,38 @@
+.button{
+    width: 100%;
+    margin-top: 8px ;
+}
+
+.input{
+    width: 100%;
+    margin-bottom: 6px;
+    padding-left: 8px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    /* width: 268px;
+    height: 38px; */
+}
+.divider{
+   /* text-align: center;
+   margin-top: 22px; */
+   display: flex;
+  align-items: center;
+  color: #666; /* колір тексту */
+  font-weight: bold;
+  margin: 20px 0; /* відступи зверху/знизу */
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1; /* розтягує лінії */
+  border-bottom: 1px solid #ccc;
+  margin: 0 10px; /* відступ від тексту */
+}
+.message2{
+    text-align: center;
+    margin-top: 69px;
+    /* margin-bottom: 23px; */
+}

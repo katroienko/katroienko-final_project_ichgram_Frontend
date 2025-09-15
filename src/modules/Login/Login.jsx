@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 
 import Error from "../../shared/components/Error/Error";
 import LoginForm from "../Login/LoginForm/LoginForm";
+import Ichgram from "../../shared/components/ichgram/ichgram";
 
 import { selectAuth } from "../../redux/auth/auth-selectors";
 import { login, loginWithGoogle } from "../../redux/auth/auth-thunks";
@@ -12,12 +13,25 @@ import { verifyUserApi, getGoogleLoginLinkApi } from "../../shared/api/auth-api"
 
 
 const box = {
+  // width: "300px",
+  // padding: "15px",
+  // borderRadius: "1px",
+  // border: "1px solid #e5e7eb",
+  // background: "#fff",
+  marginLeft: 32,
   width: "300px",
   padding: "15px",
-  borderRadius: "1px",
+  borderRadius: "8px",
   border: "1px solid #e5e7eb",
   background: "#fff",
-  marginLeft: 32,
+
+  // центрування
+  // margin: "0 auto",           // по центру горизонтально
+  display: "flex",
+  flexDirection: "column",    // елементи йдуть вертикально
+  alignItems: "center",       // центрує по горизонталі
+  justifyContent: "center",   // центрує по вертикалі (разом із minHeight)
+  // minHeight: "100vh",         // контейнер розтягується на весь екран
 };
 
 const msg = {
@@ -86,49 +100,16 @@ const Login = () => {
           Email successfully verified
         </div>
       )}
-      <div>
-      
-      <h2 style={{ textAlign: "center", margin: "0 0 12px 0" }}>
-        Login to enter dashboard
-      </h2>
+      <div style={{ textAlign: "center" }}>
+        <Ichgram width={190} height={106}/>
+        {/* <h2 style={{ textAlign: "center", margin: "0 0 12px 0" }}>
+          Login to enter dashboard
+        </h2> */}
 
-      <LoginForm submitForm={submitForm} loading={loading} />
+        <LoginForm submitForm={submitForm} loading={loading} />
 
-      <button
-        type="button"
-        onClick={getGoogleLoginLink}
-        style={{
-          width: "100%",
-          marginTop: "8px",
-          padding: "10px",
-          borderRadius: "8px",
-          border: "1px solid #d1d5db",
-          background: "#f9fafb",
-          cursor: "pointer",
-        }}
-        disabled={loading}
-      >
-        Login / Sign in with Google
-      </button>
-      <button
-        type="button"
-        onClick={getGoogleLoginLink}
-        style={{
-          width: "100%",
-          marginTop: "8px",
-          padding: "10px",
-          borderRadius: "8px",
-          border: "1px solid #d1d5db",
-          background: "#f9fafb",
-          cursor: "pointer",
-        }}
-        disabled={loading}
-      >
-        Sign in with email
-      </button>
-
-
-      {error && <Error>{error}</Error>}
+        
+        {error && <Error>{error}</Error>}
       </div>
     </div>
   );

@@ -77,26 +77,7 @@ const Signin = () => {
         <Button onClick={getGoogleLoginLink} disabled={loading}  className={styles.btn}>
            Sign in / Login  in with Google
         </Button>
-        {/* <button
-          type="button"
-          onClick={getGoogleLoginLink}
-          className={styles.btn}
-          disabled={loading}
-        >
-          Login / Sign in with Google
-        </button> */}
-        {/* тут не вірна логіка треба щоб був роут на реєстрацію з логіном */}
-        <Button onClick={getGoogleLoginLink} disabled={loading}  className={styles.btn} >
-          Sign in with email
-        </Button >
-        {/* <button
-          type="button"
-          onClick={getGoogleLoginLink}
-          className={styles.btn}
-          disabled={loading}
-        >
-          Sign in with email
-        </button> */}
+ 
         {error && <Error>{error}</Error>}
         </div>
       <div/>

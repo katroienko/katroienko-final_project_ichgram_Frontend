@@ -2,6 +2,8 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useState } from "react";
 
+import Button from "../../../shared/components/Button/Button";
+
 import signinSchema from "./signinSchema";
 import styles from "./SigninForm.module.css";
 
@@ -98,19 +100,19 @@ const SigninForm = ({ loading = false }) => {
         {errors.password && <div className={styles.error}>{errors.password.message}</div>}
 
         {/* Submit button */}
-        <button
+        <Button
           type="submit"
           className={styles.button}
           disabled={loading}
           aria-busy={loading}
         >
-          {loading ? "Signing up…" : "Register"}
-        </button>
+          {loading ? "Signing up…" : "Sign in with email"}
+        </Button>
       </form>
 
       {/* Message from backend */}
       {message && <div className={styles.serverMessage}>{message}</div>}
-    </div>
+          </div>
   );
 };
 

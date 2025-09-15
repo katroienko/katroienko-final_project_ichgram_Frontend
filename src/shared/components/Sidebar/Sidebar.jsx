@@ -13,13 +13,21 @@ function Sidebar() {
       </div>
 
       <nav className={styles.menu}>
-        <Link className={styles.link} to="/"><Home /> <span>Home</span></Link>
+        <Link className={styles.link} to="/main2"><Home /> <span>Home</span></Link>
         <Link className={styles.link} to="/search"><Search /> <span>Search</span></Link>
         <Link className={styles.link} to="/explore"><Compass /> <span>Explore</span></Link>
         <Link className={styles.link} to="/messages"><MessageCircle /> <span>Messages</span></Link>
         <Link className={styles.link} to="/notifications"><Heart /> <span>Notifications</span></Link>
         <Link className={styles.link} to="/main"><PlusSquare /> <span>Create</span></Link>
         <Link className={styles.link} to="/profile"><User /> <span>Profile</span></Link>
+        {/* нові сторінки  */}
+        <Link className={styles.link} to="/loginforadmin"><PlusSquare /> <span>Admin login</span></Link>
+        <Link className={styles.link} to="/login"><PlusSquare /> <span>Login</span></Link>
+        <Link className={styles.link} to="/otherprofile"><PlusSquare /> <span>Other profile</span></Link>
+        <Link className={styles.link} to="/editporfile"><PlusSquare /> <span>Edit profile</span></Link>
+        <Link className={styles.link} to="/messages"><PlusSquare /> <span>Messages</span></Link>
+        <Link className={styles.link} to="/interest"><PlusSquare /> <span>Interest</span></Link>
+        
       </nav>
     </aside>
   );
