@@ -19,6 +19,7 @@ import OtherProfilePage from "./OtherProfilePage/OtherProfilePage";
 import MessagesPage from "./MessagesPage/MessagesPage";
 import EditProfilePage from "./EditProfilePage/EditProfilePage";
 import LoginForAdminPage from "./LoginForAdminPage/LoginForAdminPage";
+import DonatePage from "./DonatePage/DonatePage";
 
 const Navigation = ()=> {
     return (
@@ -33,6 +34,7 @@ const Navigation = ()=> {
                 <Route path="/otherprofile" element={<OtherProfilePage />} />
                 <Route path="/editporfile" element={<EditProfilePage/>}/>
                 <Route path="/loginforadmin" element={<LoginForAdminPage/>} />
+                <Route path="/donate" element={<DonatePage/>} />
                 <Route path="*" element={<NotFoundPage />} />
             </Route>
             <Route element={<PrivateRoute />}>

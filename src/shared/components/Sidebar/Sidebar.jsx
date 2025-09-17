@@ -27,6 +27,7 @@ function Sidebar() {
         <Link className={styles.link} to="/editporfile"><PlusSquare /> <span>Edit profile</span></Link>
         <Link className={styles.link} to="/messages"><PlusSquare /> <span>Messages</span></Link>
         <Link className={styles.link} to="/interest"><PlusSquare /> <span>Interest</span></Link>
+        <Link className={styles.link} to="/donate"><PlusSquare /> <span>Donate</span></Link>
         
       </nav>
     </aside>
