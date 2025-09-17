@@ -19,7 +19,7 @@ function Sidebar() {
         <Link className={styles.link} to="/messages"><MessageCircle /> <span>Messages</span></Link>
         <Link className={styles.link} to="/notifications"><Heart /> <span>Notifications</span></Link>
         <Link className={styles.link} to="/main"><PlusSquare /> <span>Create</span></Link>
-        <Link className={styles.link} to="/profile"><User /> <span>Profile</span></Link>
+        <Link className={styles.link} to="/myprofile"><User /> <span>Profile</span></Link>
         {/* нові сторінки  */}
         <Link className={styles.link} to="/loginforadmin"><PlusSquare /> <span>Admin login</span></Link>
         <Link className={styles.link} to="/login"><PlusSquare /> <span>Login</span></Link>
