@@ -1,15 +1,20 @@
+:root { --sidebar-w: 244px; } /* fallback на старті */
 .wrapper {
     font-family: var(--font-family);
     font-weight: 400;
     font-size: 15px;
     line-height: 127%;
     color: #000;
-
+    z-index: 50;
     width: 244px;
     padding-left: 25px;
-    padding-top: 28px ;
+    padding-top: 28px;
     border-right: 1px solid #ddd;
-   
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    background: white;
 }
 
 .menu {
@@ -30,6 +35,11 @@
     font-size: 16px;
     color: #000;
     text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
 }
 
 .link:hover {

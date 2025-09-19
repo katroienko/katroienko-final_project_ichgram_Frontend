@@ -13,10 +13,11 @@
 
   /* Math-шрифт є serif → правильні fallbacks */
   --second-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+  --sidebar-w: 244px;
 }
 
 /* Базове використання (приклад) */
-body {
+/* body {
   font-family: var(--font-family);
   margin: 0;
   padding: 0;
@@ -33,7 +34,7 @@ body {
 
 .main {
   flex: 1;
-}
+} */
 
 
 

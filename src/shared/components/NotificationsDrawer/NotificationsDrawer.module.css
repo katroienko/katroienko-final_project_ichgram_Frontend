@@ -1,0 +1,107 @@
+/* затемнення має починатися ПІСЛЯ сайдбару */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w, 244px);
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 15, 15, 0.35);
+  z-index: 60;
+}
+
+/* панель також стартує після сайдбару і лежить НАД бекдропом */
+.panel {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w, 244px);
+  width: 350px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.25s ease-out;
+  border-radius: 0;
+  z-index: 61;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0.9; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.body { 
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.notificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.notificationItem:last-child {
+  border-bottom: none;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.username {
+  font-weight: 600;
+  color: #000;
+}
+
+.action {
+  color: #666;
+}
+
+.time {
+  color: #999;
+  font-size: 12px;
+}

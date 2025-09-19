@@ -1,39 +1,69 @@
 import { Link } from "react-router-dom";
+import { useState, useRef, useEffect } from "react";
 import { Home, Search, Compass, MessageCircle, Heart, PlusSquare, User } from "lucide-react";
 import Ichgram from "../ichgram/ichgram";
-// import MainPage from "../../../pages/MainPage/MainPage";
-
+import SearchDrawer from "../SearchDrawer/SearchDrawer";
+import NotificationsDrawer from "../NotificationsDrawer/NotificationsDrawer";
 import styles from "./Sidebar.module.css";
 
 function Sidebar() {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const asideRef = useRef(null);
+
+  // виставляємо --sidebar-w = фактичній ширині сайдбару
+  useEffect(() => {
+    const root = document.documentElement;
+    const updateVar = () => {
+      const w = asideRef.current?.offsetWidth || 244;
+      root.style.setProperty("--sidebar-w", `${w}px`);
+    };
+    updateVar();
+    const ro = new ResizeObserver(updateVar);
+    if (asideRef.current) ro.observe(asideRef.current);
+    window.addEventListener("resize", updateVar);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updateVar);
+    };
+  }, []);
+
   return (
-    <aside className={styles.wrapper}>
-      <div>
-        <Ichgram width={97} height={55} />
-      </div>
+    <aside ref={asideRef} className={styles.wrapper}>
+      <div><Ichgram width={97} height={55} /></div>
 
       <nav className={styles.menu}>
         <Link className={styles.link} to="/main2"><Home /> <span>Home</span></Link>
-        <Link className={styles.link} to="/search"><Search /> <span>Search</span></Link>
+
+        {/* Search як кнопка, щоб не переходити на сторінку */}
+        <button type="button" className={styles.link} onClick={() => setIsSearchOpen(true)}>
+          <Search /><span>Search</span>
+        </button>
+
         <Link className={styles.link} to="/explore"><Compass /> <span>Explore</span></Link>
         <Link className={styles.link} to="/messages"><MessageCircle /> <span>Messages</span></Link>
-        <Link className={styles.link} to="/notifications"><Heart /> <span>Notifications</span></Link>
+        
+        {/* Notifications як кнопка, щоб не переходити на сторінку */}
+        <button type="button" className={styles.link} onClick={() => setIsNotificationsOpen(true)}>
+          <Heart /><span>Notifications</span>
+        </button>
         <Link className={styles.link} to="/main"><PlusSquare /> <span>Create</span></Link>
         <Link className={styles.link} to="/myprofile"><User /> <span>Profile</span></Link>
-        {/* нові сторінки  */}
+
+        {/* нові сторінки */}
         <Link className={styles.link} to="/loginforadmin"><PlusSquare /> <span>Admin login</span></Link>
         <Link className={styles.link} to="/login"><PlusSquare /> <span>Login</span></Link>
         <Link className={styles.link} to="/otherprofile"><PlusSquare /> <span>Other profile</span></Link>
         <Link className={styles.link} to="/editporfile"><PlusSquare /> <span>Edit profile</span></Link>
-        <Link className={styles.link} to="/messages"><PlusSquare /> <span>Messages</span></Link>
         <Link className={styles.link} to="/interest"><PlusSquare /> <span>Interest</span></Link>
         <Link className={styles.link} to="/donate"><PlusSquare /> <span>Donate</span></Link>
-        
       </nav>
+
+      <SearchDrawer open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <NotificationsDrawer open={isNotificationsOpen} onClose={() => setIsNotificationsOpen(false)} />
     </aside>
   );
 }
-
 export default Sidebar;
 
 

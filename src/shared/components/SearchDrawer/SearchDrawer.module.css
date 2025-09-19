@@ -1,0 +1,61 @@
+/* затемнення має починатися ПІСЛЯ сайдбару */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w, 244px);  /* <<< */
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 15, 15, 0.35);
+  z-index: 60;                     /* бекдроп нижче за панель */
+}
+
+/* панель також стартує після сайдбару і лежить НАД бекдропом */
+.panel {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w, 244px);   /* <<< */
+  width: 350px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.25s ease-out;
+  border-radius: 0;
+  z-index: 61;                     /* <<< вище за .backdrop */
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0.9; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.body { padding: 16px; }
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+.input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.2);
+}

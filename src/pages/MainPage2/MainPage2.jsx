@@ -65,7 +65,7 @@ function MainPage2() {
 
             <div className={styles.container}>
                 <Sidebar />
-                <main>
+                <main className={styles.main}>
                     <div className={styles.postsGrid}>
                         {posts.map(post => (
                             <PostCard2 key={post.id} post={post} />
