@@ -87,8 +87,18 @@ const [isLiked, setIsLiked] = useState(false);
 
       <div className={styles.postStats}>
         <span className={styles.likes}>{likeCount.toLocaleString()} likes</span>
+        
+        <div className={styles.caption}>
+          <span className={styles.username}>{post.user.name}</span>
+          <span className={styles.captionText}> {post.caption || "It's golden. Ponyboy!"}</span>
+        </div>
+        
+        <div className={styles.hashtags}>
+          heyyyyy &nbsp;&nbsp; | M... <span className={styles.more}>more</span>
+        </div>
+        
         <span className={styles.comments}>
-          View all {post.comments} comments
+          View all {post.comments || 8} comments ({post.commentCount || 732})
         </span>
       </div>
     </article>

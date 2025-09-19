@@ -14,7 +14,7 @@ function MainPage2() {
       id: 1,
       image: 'public/trees.jpg',
       user: {
-        avatar: '/api/placeholder/40/40',
+        avatar: 'myPosts/catcode.jpg',
         name: 'john_doe',
         verified: false
       },
@@ -26,7 +26,7 @@ function MainPage2() {
       id: 2,
       image: 'public/trees.jpg',
       user: {
-        avatar: '/api/placeholder/40/40',
+        avatar: 'myPosts/catcode.jpg',
         name: 'nature_lover',
         verified: true
       },
@@ -38,7 +38,7 @@ function MainPage2() {
       id: 3,
       image: 'public/trees.jpg',
       user: {
-        avatar: '/api/placeholder/40/40',
+        avatar: 'myPosts/catcode.jpg',
         name: 'photo_artist',
         verified: false
       },
@@ -50,7 +50,7 @@ function MainPage2() {
       id: 4,
       image: 'public/trees.jpg',
       user: {
-        avatar: '/api/placeholder/40/40',
+        avatar: 'myPosts/catcode.jpg',
         name: 'travel_gram',
         verified: true
       },

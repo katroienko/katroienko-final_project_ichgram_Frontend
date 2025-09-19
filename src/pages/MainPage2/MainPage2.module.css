@@ -1,6 +1,6 @@
 .container{
     display: flex;
-    justify-content: center;
+    
     /* align-items: center ; */
 }
 
@@ -18,9 +18,11 @@
 }
 
 .main {
-  margin-left: var(--sidebar-w, 244px); /* відступ під ширину Sidebar */
-  min-height: 100vh;
-  padding: 24px 16px;                   /* як зручно */
+  /* margin-left: var(--sidebar-w, 244px); */
+   /* відступ під ширину Sidebar */
+  /* min-height: 100vh; */
+  padding: 24px 16px;                 
+    /* як зручно */
 }
 
 /* адаптивно: без відступу, якщо Sidebar ховаєш на мобайлі */

@@ -1,14 +1,8 @@
 
 .container {
-    margin-left: var(--sidebar-w, 244px);
+    /* margin-left: var(--sidebar-w, 244px); */
     width: calc(100vw - var(--sidebar-w, 244px));
     min-height: 100vh;
     display: flex;
     justify-content: center;
 }
-/* 
-.container {
-    width: 1440px;
-    padding: 0 40px;
-    margin: 0 auto;
-} */

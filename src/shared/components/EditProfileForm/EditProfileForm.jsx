@@ -36,6 +36,7 @@ const handleNewPhoto = () => {
   return (
     <div className={styles.page}>
       <div className={styles.card}>
+        <h2 className={styles.edit}>Edit profile</h2>
         <div className={styles.headerRow}>
           <div className={styles.brandBlock}>
             <div className={styles.brandLogo}>
@@ -49,7 +50,7 @@ const handleNewPhoto = () => {
             </div>
           </div>
           {/* <button type="button" className={styles.photoBtn}>New photo</button> */}
-          <Button onClick={handleNewPhoto} className={styles.photoBtn}></Button>
+          <Button onClick={handleNewPhoto} className={styles.photoBtn}>New photo</Button>
         </div>
 
         <form onSubmit={onSubmit} className={styles.form}>

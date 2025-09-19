@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { Home, Search, Compass, MessageCircle, Heart, PlusSquare, User } from "lucide-react";
 import Ichgram from "../ichgram/ichgram";
@@ -10,6 +10,7 @@ function Sidebar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const asideRef = useRef(null);
+  const location = useLocation();
 
   // виставляємо --sidebar-w = фактичній ширині сайдбару
   useEffect(() => {
@@ -33,22 +34,58 @@ function Sidebar() {
       <div><Ichgram width={97} height={55} /></div>
 
       <nav className={styles.menu}>
-        <Link className={styles.link} to="/main2"><Home /> <span>Home</span></Link>
+        <Link 
+          className={`${styles.link} ${location.pathname === "/main2" ? styles.active : ""}`} 
+          to="/main2"
+        >
+          <Home /> <span>Home</span>
+        </Link>
 
         {/* Search як кнопка, щоб не переходити на сторінку */}
-        <button type="button" className={styles.link} onClick={() => setIsSearchOpen(true)}>
+        <button 
+          type="button" 
+          className={`${styles.link} ${isSearchOpen ? styles.active : ""}`} 
+          onClick={() => setIsSearchOpen(true)}
+        >
           <Search /><span>Search</span>
         </button>
 
-        <Link className={styles.link} to="/explore"><Compass /> <span>Explore</span></Link>
-        <Link className={styles.link} to="/messages"><MessageCircle /> <span>Messages</span></Link>
+        <Link 
+          className={`${styles.link} ${location.pathname === "/explore" ? styles.active : ""}`} 
+          to="/interest"
+        >
+          <Compass /> <span>Explore</span>
+        </Link>
+        
+        <Link 
+          className={`${styles.link} ${location.pathname === "/messages" ? styles.active : ""}`} 
+          to="/messages"
+        >
+          <MessageCircle /> <span>Messages</span>
+        </Link>
         
         {/* Notifications як кнопка, щоб не переходити на сторінку */}
-        <button type="button" className={styles.link} onClick={() => setIsNotificationsOpen(true)}>
+        <button 
+          type="button" 
+          className={`${styles.link} ${isNotificationsOpen ? styles.active : ""}`} 
+          onClick={() => setIsNotificationsOpen(true)}
+        >
           <Heart /><span>Notifications</span>
         </button>
-        <Link className={styles.link} to="/main"><PlusSquare /> <span>Create</span></Link>
-        <Link className={styles.link} to="/myprofile"><User /> <span>Profile</span></Link>
+        
+        <Link 
+          className={`${styles.link} ${location.pathname === "/main" ? styles.active : ""}`} 
+          to="/main"
+        >
+          <PlusSquare /> <span>Create</span>
+        </Link>
+        
+        <Link 
+          className={`${styles.link} ${location.pathname === "/myprofile" ? styles.active : ""}`} 
+          to="/myprofile"
+        >
+          <User /> <span>Profile</span>
+        </Link>
 
         {/* нові сторінки */}
         <Link className={styles.link} to="/loginforadmin"><PlusSquare /> <span>Admin login</span></Link>

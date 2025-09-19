@@ -46,6 +46,14 @@
     font-weight: 500;
 }
 
+.link.active {
+    font-weight: 600;
+}
+
+.link.active svg {
+    stroke-width: 2.5;
+}
+
 .link svg {
     width: 24px;
     height: 24px;

@@ -22,7 +22,7 @@ function App() {
   return (
     <>
       <Header />
-      <main className="main">
+      <main >
         <Navigation />
       </main>
       <Footer />

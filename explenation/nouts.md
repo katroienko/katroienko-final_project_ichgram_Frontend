@@ -20,3 +20,18 @@ D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-
 
 верстка цікавий момент з центруванням картинки
 D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-auth\animal-eshop-admin\src\modules\Login\Login.jsx:103
+
+щоб лінки були жинні активної сторінки. 
+ 1. Додав CSS стилі для активного стану:
+    - .link.active - жирніший текст (font-weight: 600)
+    - .link.active svg - товщі іконки (stroke-width: 2.5)
+  2. Оновив Sidebar.jsx:
+    - Імпортував useLocation з React Router
+    - Додав location для отримання поточного шляху
+    - Оновив всі лінки з умовним додаванням класу active
+    - Для кнопок Search та Notifications використовую їхні стани isSearchOpen та isNotificationsOpen
+
+  Тепер коли користувач переходить на сторінку або відкриває Search/Notifications панелі, відповідний пункт меню
+  стає жирнішим (і текст, і іконка).
+
+  D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-auth\animal-eshop-admin\src\shared\components\Sidebar\Sidebar.jsx:87

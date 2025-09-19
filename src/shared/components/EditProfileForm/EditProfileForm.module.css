@@ -12,17 +12,17 @@
   min-height: 100dvh;
   display: grid;
   place-items: start center;
-  background: #fafafa;
-  padding: 24px;
+  /* background: #fafafa; */
+  padding-left: 116px;
 }
 
 .card {
   width: min(610px, 100%);
   background: var(--bg);
-  border: 1px solid var(--border);
+  /* border: 1px solid var(--border); */
   border-radius: var(--radius);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
-  padding: 20px;
+  /* box-shadow: 0 4px 18px rgba(0, 0, 0, .06); */
+
 }
 
 .headerRow {
@@ -82,15 +82,7 @@
   color: var(--muted);
 }
 
-.photoBtn {
-  /* padding: 8px 14px;
-  border-radius: 999px;
-  background: #e6f6ff;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
-  font-weight: 600;
-  cursor: pointer; */
-}
+
 
 .form {
 
@@ -107,6 +99,11 @@
 .labelText {
   font-size: 14px;
   color: var(--muted);
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 125%;
+  color: #000;
 }
 
 .input {
@@ -175,6 +172,16 @@
   bottom: 8px;
   font-size: 12px;
   color: var(--muted);
+}
+
+.edit {
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 125%;
+  color: #000;
+  margin-bottom: 44px;
+  margin-top: 48px;
 }
 
 .counterError {

@@ -1,14 +1,146 @@
 .postCard {
-    border: black, 2px solid;
-    max-width: 404px;
-    /* border-bottom: 0.86px solid #dbdbdb; */
-    /* width: 404px; */
-   height: 716px;
-   width: 404px;
-
+    background: white;
+    border-radius: 8px;
+    max-width: 470px;
+    width: 100%;
+    margin-bottom: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-.postImage{
-    width: 402px;
-    height: 503px;
+.postHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #efefef;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.userDetails {
+    display: flex;
+    flex-direction: column;
+}
+
+.username {
+    font-weight: 600;
+    font-size: 14px;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.verified {
+    color: #1da1f2;
+    font-size: 12px;
+}
+
+.timestamp {
+    font-size: 12px;
+    color: #8e8e8e;
+}
+
+.moreButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: #8e8e8e;
+}
+
+.postImage {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.postImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.postActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+}
+
+.leftActions {
+    display: flex;
+    gap: 16px;
+}
+
+.actionButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: #262626;
+    transition: color 0.2s;
+}
+
+.actionButton:hover {
+    color: #8e8e8e;
+}
+
+.actionButton.liked {
+    color: #ff3040;
+}
+
+.postStats {
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.likes {
+    font-weight: 600;
+    font-size: 14px;
+    color: #000;
+}
+
+.caption {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.caption .username {
+    font-weight: 600;
+    color: #000;
+}
+
+.captionText {
+    color: #000;
+}
+
+.hashtags {
+    font-size: 14px;
+    color: #8e8e8e;
+}
+
+.more {
+    color: #8e8e8e;
+    cursor: pointer;
+}
+
+.comments {
+    font-size: 14px;
+    color: #8e8e8e;
+    cursor: pointer;
 }

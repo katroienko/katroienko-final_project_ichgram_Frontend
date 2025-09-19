@@ -10,7 +10,7 @@ import ProductsPage from "./ProductsPage/ProductsPage";
 import OrdersPage from "./OrdersPage/OrdersPage";
 import CustomersPage from "./CustomersPage/CustomersPage";
 import AdminsPage from "./AdminsPage/AdminsPage";
-import MainPage from "./MainPage/MainPage";
+
 import NotFoundPage from "./NotFoundPage/NotFoundPage";
 import SigninPage from "./SigninPage/SigninPage";
 import MainPage2 from "./MainPage2/MainPage2";
@@ -28,7 +28,6 @@ const Navigation = ()=> {
             <Route element={<PublicRoute />}>
                 <Route path="/" element={<SigninPage />} />
                 <Route path="/login" element={<LoginPage />} />
-                <Route path="/main" element={<MainPage />} />
                 <Route path="/main2" element={<MainPage2 />} />
                 <Route path="/interest" element={<InterestPage />} />
                 <Route path="/messages" element={<MessagesPage />} />
