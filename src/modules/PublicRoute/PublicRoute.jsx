@@ -11,7 +11,7 @@ const PublicRoute = ()=> {
 
     if(!isLogin && token) return <p>Loading...</p>;
 
-    if(isLogin) return <Navigate to="/dashboard" />;
+    if(isLogin) return <Navigate to="/main2" />;
 
     return <Outlet />
 }

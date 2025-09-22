@@ -1,15 +1,20 @@
+import { useState } from 'react';
 import PageLayout from '../../shared/components/PageLayout/PageLayout.jsx'
 import Sidebar from '../../shared/components/Sidebar/Sidebar.jsx'
 import PostsIch from '../../shared/components/PostsIch/PostsIch.jsx'
 import Button from '../../shared/components/Button/Button.jsx'
 import MyPosts from '../../shared/components/MyPosts/MyPosts.jsx'
+import Modal from '../../shared/components/Modal/Modal.jsx'
+import AddPost from '../../shared/components/AddPost/AddPost.jsx'
 
 import styles from './MyProfilePage.module.css'
 import { Link } from 'react-router-dom'
 
 function MyProfilePage() {
+    const [showAddPost, setShowAddPost] = useState(false);
+
     return (
-        <PageLayout title="other profile" description="other profile">
+        <PageLayout title="My Profile" description="My Profile">
             <Sidebar />
 
             <div className={styles.infoWrapper}>
@@ -22,9 +27,12 @@ function MyProfilePage() {
                     <div className={styles.infoMain}>
                         <div className={styles.infoButtons}>
                             <p>KATcode</p>
-                            <Button className={styles.btn}>Follow</Button>
-                            {/* <Button onClick={getGoogleLoginLink} disabled={loading}  className={styles.btn}>
-                                      Login / Sign in with Google */}
+                            <Button
+                                className={styles.btn}
+                                onClick={() => setShowAddPost(true)}
+                            >
+                                Add Post
+                            </Button>
                             <button className={styles.btnMessage}>Message</button>
                         </div>
 
@@ -48,8 +56,13 @@ function MyProfilePage() {
                         </div>
                     </div>
                 </div>
-             <MyPosts/>
-                {/* <PostsIch /> */}
+
+                <MyPosts/>
+
+                <Modal isOpen={showAddPost} onClose={() => setShowAddPost(false)}>
+                    <AddPost onClose={() => setShowAddPost(false)} />
+                </Modal>
+
             </div>
         </PageLayout>
     )

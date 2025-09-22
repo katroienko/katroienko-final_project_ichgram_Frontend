@@ -78,6 +78,49 @@
 }
 .igPostBtn{ border:none; background:transparent; color:#0095f6; font-weight:700; cursor:pointer; }
 
+/* Comments styles */
+.commentsList {
+  margin-top: 12px;
+}
+
+.comment {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.comment p {
+  margin: 0;
+  flex: 1;
+}
+
+.deleteComment {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+}
+
+.deleteComment:hover {
+  color: #dc2626;
+}
+
+.liked {
+  color: #ef4444;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  font-size: 16px;
+  color: #6b7280;
+}
+
 /* адаптив */
 @media (max-width:900px){
   .interstsGalleryWrapper{ grid-template-columns:repeat(2,1fr); grid-auto-rows:260px; }
