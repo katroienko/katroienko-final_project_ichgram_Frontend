@@ -1,10 +1,12 @@
-export default function Modal({ isOpen, onClose, children }) {
+export default function Modal({ isOpen, onClose, children, showCloseButton = true }) {
   if (!isOpen) return null;
 
   return (
     <div style={overlayStyle} onClick={onClose}>
       <div style={modalStyle} onClick={(e) => e.stopPropagation()}>
-        <button style={closeBtnStyle} onClick={onClose} aria-label="Close">✕</button>
+        {showCloseButton && (
+          <button style={closeBtnStyle} onClick={onClose} aria-label="Close">✕</button>
+        )}
         {children}
       </div>
     </div>

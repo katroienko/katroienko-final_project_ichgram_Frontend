@@ -59,7 +59,7 @@ function MyProfilePage() {
 
                 <MyPosts/>
 
-                <Modal isOpen={showAddPost} onClose={() => setShowAddPost(false)}>
+                <Modal isOpen={showAddPost} onClose={() => setShowAddPost(false)} showCloseButton={true}>
                     <AddPost onClose={() => setShowAddPost(false)} />
                 </Modal>
 
