@@ -54,3 +54,15 @@ export const updateProfileApi = async (profileData, token) => {
     return data;
 }
 
+export const uploadProfilePhotoApi = async (photoFile, token) => {
+    backendInstance.defaults.headers["Authorization"] = `Bearer ${token}`;
+    const formData = new FormData();
+    formData.append("photo", photoFile);
+    const { data } = await backendInstance.post("/users/profile/photo", formData, {
+        headers: {
+            "Content-Type": "multipart/form-data",
+        },
+    });
+    return data;
+}
+

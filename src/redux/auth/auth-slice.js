@@ -1,6 +1,6 @@
 import {createSlice} from "@reduxjs/toolkit";
 
-import { loginWithGoogle, login, getCurrent, logout, getProfile, updateProfileThunk } from "./auth-thunks";
+import { loginWithGoogle, login, getCurrent, logout, getProfile, updateProfileThunk, uploadProfilePhotoThunk } from "./auth-thunks";
 
 const initialState = {
     token: "",
@@ -9,6 +9,7 @@ const initialState = {
         username: "",
         website: "",
         about: "",
+        photo: "",
     },
     loading: false,
     error: null,
@@ -78,6 +79,7 @@ const authSlice = createSlice({
                 username: payload.username || "",
                 website: payload.profile?.website || "",
                 about: payload.profile?.about || "",
+                photo: payload.profile?.photo || "",
             };
         })
         .addCase(getProfile.rejected, (store, {payload}) => {
@@ -94,9 +96,22 @@ const authSlice = createSlice({
                 username: payload.username || "",
                 website: payload.website || "",
                 about: payload.about || "",
+                photo: payload.photo || "",
             };
         })
         .addCase(updateProfileThunk.rejected, (store, {payload}) => {
+            store.loading = false;
+            store.error = payload;
+        })
+        .addCase(uploadProfilePhotoThunk.pending, (store) => {
+            store.loading = true;
+            store.error = null;
+        })
+        .addCase(uploadProfilePhotoThunk.fulfilled, (store, {payload}) => {
+            store.loading = false;
+            store.profile.photo = payload;
+        })
+        .addCase(uploadProfilePhotoThunk.rejected, (store, {payload}) => {
             store.loading = false;
             store.error = payload;
         })

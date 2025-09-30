@@ -1,27 +1,42 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import Button from "../Button/Button";
 import { updateProfile } from "../../../redux/auth/auth-slice";
-import { updateProfileThunk } from "../../../redux/auth/auth-thunks";
+import { updateProfileThunk, uploadProfilePhotoThunk } from "../../../redux/auth/auth-thunks";
 import { selectProfile } from "../../../redux/auth/auth-selectors";
 
 import styles from "./EditProfileForm.module.css";
 
 export default function EditProfileForm() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const profileData = useSelector(selectProfile);
-
-  const handleNewPhoto = () => {
-    console.log("Натиснули кнопку New photo");
-    // тут можна відкрити input type="file" або модальне вікно
-  };
 
   const [form, setForm] = useState({
     username: "",
     website: "",
     about: "",
   });
+
+  const handleNewPhoto = async () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        try {
+          await dispatch(uploadProfilePhotoThunk(file)).unwrap();
+          console.log("Photo uploaded successfully");
+        } catch (error) {
+          console.error("Error uploading photo:", error);
+        }
+      }
+    };
+    input.click();
+  };
 
   useEffect(() => {
     setForm({
@@ -43,6 +58,7 @@ export default function EditProfileForm() {
     try {
       await dispatch(updateProfileThunk(form)).unwrap();
       console.log("Profile saved successfully:", form);
+      navigate("/myprofile");
     } catch (error) {
       console.error("Error saving profile:", error);
     }
@@ -58,10 +74,10 @@ export default function EditProfileForm() {
         <div className={styles.headerRow}>
           <div className={styles.brandBlock}>
             <div className={styles.UserImg}>
-                <img src="myPosts/catcode.jpg" alt="logo" />
+                <img src={profileData.photo || "logoEditForm.png"} alt="profile" />
             </div>
            </div>
-          
+
           <Button onClick={handleNewPhoto} className={styles.photoBtn}>New photo</Button>
         </div>
 
