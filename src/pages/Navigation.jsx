@@ -21,6 +21,7 @@ import EditProfilePage from "./EditProfilePage/EditProfilePage";
 import LoginForAdminPage from "./LoginForAdminPage/LoginForAdminPage";
 import DonatePage from "./DonatePage/DonatePage";
 import MyProfilePage from "./MyProfilePage/MyProfilePage";
+import SuccessPaymentPage from "./SuccessPaymentPage/SuccessPaymentPage";
 
 const Navigation = ()=> {
     return (
@@ -29,7 +30,8 @@ const Navigation = ()=> {
                 <Route path="/" element={<SigninPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/loginforadmin" element={<LoginForAdminPage/>} />
-                <Route path="*" element={<NotFoundPage />} />
+                {/* <Route path="/success-payment" element={<SuccessPaymentPage/>} /> */}
+                {/* <Route path="*" element={<NotFoundPage />} /> */}
             </Route>
             <Route element={<PrivateRoute />}>
                 <Route path="/main2" element={<MainPage2 />} />
@@ -45,6 +47,8 @@ const Navigation = ()=> {
                 <Route path="/orders" element={<OrdersPage />} />
                 <Route path="/customers" element={<CustomersPage />} />
                 <Route path="/admins" element={<AdminsPage />} />
+                <Route path="/success-payment" element={<SuccessPaymentPage/>} />
+                <Route path="*" element={<NotFoundPage />} />
             </Route>
         </Routes>
     )
