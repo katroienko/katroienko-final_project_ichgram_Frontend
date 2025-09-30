@@ -20,13 +20,13 @@ function MyProfilePage() {
             <div className={styles.infoWrapper}>
 
                 <div className={styles.info}>
-                    <figure className={styles.logoCircl}>
+                    <figure className={styles.UserLogo}>
                         <img src="myPosts/catcode.jpg" alt="" />
                     </figure>
 
                     <div className={styles.infoMain}>
                         <div className={styles.infoButtons}>
-                            <p>KATcode</p>
+                            <p>Username</p>
                             <Button
                                 className={styles.btn}
                                 onClick={() => setShowAddPost(true)}

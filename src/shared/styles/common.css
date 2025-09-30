@@ -16,31 +16,20 @@
   --sidebar-w: 244px;
 }
 
-/* Базове використання (приклад) */
-/* body {
-  font-family: var(--font-family);
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
 
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+:root {
+  --radius: 16px;
+  --border: #e6e6e6;
+  --bg: #fff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --primary: #0ea5e9;
+  --primary-contrast: #fff;
+   box-sizing: border-box;
 }
-
-.main {
-  flex: 1;
+/* 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 } */
-
-
-
-
-/* .img-fluid {
-    max-width: 100%;
-    height: auto;
-}
- */

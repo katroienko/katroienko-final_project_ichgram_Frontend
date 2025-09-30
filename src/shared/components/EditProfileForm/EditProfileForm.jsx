@@ -39,17 +39,11 @@ const handleNewPhoto = () => {
         <h2 className={styles.edit}>Edit profile</h2>
         <div className={styles.headerRow}>
           <div className={styles.brandBlock}>
-            <div className={styles.brandLogo}>
-                <img src="/logoEditForm.png" alt="logo" />
+            <div className={styles.UserImg}>
+                <img src="myPosts/catcode.jpg" alt="logo" />
             </div>
-            <div className={styles.brandText}>
-              <div className={styles.brandName}>ichschool</div>
-              <div className={styles.brandSub}>
-                • Гарантия помощи с трудоустройством в ведущие IT-компании
-              </div>
-            </div>
-          </div>
-          {/* <button type="button" className={styles.photoBtn}>New photo</button> */}
+           </div>
+          
           <Button onClick={handleNewPhoto} className={styles.photoBtn}>New photo</Button>
         </div>
 
