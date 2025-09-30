@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import PageLayout from '../../shared/components/PageLayout/PageLayout.jsx'
 import Sidebar from '../../shared/components/Sidebar/Sidebar.jsx'
 import PostsIch from '../../shared/components/PostsIch/PostsIch.jsx'
@@ -8,13 +8,19 @@ import MyPosts from '../../shared/components/MyPosts/MyPosts.jsx'
 import Modal from '../../shared/components/Modal/Modal.jsx'
 import AddPost from '../../shared/components/AddPost/AddPost.jsx'
 import { selectProfile } from '../../redux/auth/auth-selectors';
+import { getProfile } from '../../redux/auth/auth-thunks';
 
 import styles from './MyProfilePage.module.css'
 import { Link } from 'react-router-dom'
 
 function MyProfilePage() {
     const [showAddPost, setShowAddPost] = useState(false);
+    const dispatch = useDispatch();
     const profile = useSelector(selectProfile);
+
+    useEffect(() => {
+        dispatch(getProfile());
+    }, [dispatch]);
 
     return (
         <PageLayout title="My Profile" description="My Profile">

@@ -42,3 +42,15 @@ export const logoutUserApi = async()=> {
     return data;
 }
 
+export const getProfileApi = async (token) => {
+    backendInstance.defaults.headers["Authorization"] = `Bearer ${token}`;
+    const { data } = await backendInstance.get("/users/profile");
+    return data;
+}
+
+export const updateProfileApi = async (profileData, token) => {
+    backendInstance.defaults.headers["Authorization"] = `Bearer ${token}`;
+    const { data } = await backendInstance.put("/users/profile", profileData);
+    return data;
+}
+

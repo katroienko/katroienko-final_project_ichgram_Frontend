@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 
 import Button from "../Button/Button";
 import { updateProfile } from "../../../redux/auth/auth-slice";
+import { updateProfileThunk } from "../../../redux/auth/auth-thunks";
 import { selectProfile } from "../../../redux/auth/auth-selectors";
 
 import styles from "./EditProfileForm.module.css";
@@ -37,10 +38,14 @@ export default function EditProfileForm() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    dispatch(updateProfile(form));
-    console.log("Profile saved:", form);
+    try {
+      await dispatch(updateProfileThunk(form)).unwrap();
+      console.log("Profile saved successfully:", form);
+    } catch (error) {
+      console.error("Error saving profile:", error);
+    }
   };
 
   const aboutCount = form.about.length;

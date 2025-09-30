@@ -1,6 +1,6 @@
 import {createSlice} from "@reduxjs/toolkit";
 
-import { loginWithGoogle, login, getCurrent, logout } from "./auth-thunks";
+import { loginWithGoogle, login, getCurrent, logout, getProfile, updateProfileThunk } from "./auth-thunks";
 
 const initialState = {
     token: "",
@@ -65,6 +65,38 @@ const authSlice = createSlice({
         })
         .addCase(logout.fulfilled, ()=> initialState)
         .addCase(logout.rejected, (store, {payload})=> {
+            store.loading = false;
+            store.error = payload;
+        })
+        .addCase(getProfile.pending, (store) => {
+            store.loading = true;
+            store.error = null;
+        })
+        .addCase(getProfile.fulfilled, (store, {payload}) => {
+            store.loading = false;
+            store.profile = {
+                username: payload.username || "",
+                website: payload.profile?.website || "",
+                about: payload.profile?.about || "",
+            };
+        })
+        .addCase(getProfile.rejected, (store, {payload}) => {
+            store.loading = false;
+            store.error = payload;
+        })
+        .addCase(updateProfileThunk.pending, (store) => {
+            store.loading = true;
+            store.error = null;
+        })
+        .addCase(updateProfileThunk.fulfilled, (store, {payload}) => {
+            store.loading = false;
+            store.profile = {
+                username: payload.username || "",
+                website: payload.website || "",
+                about: payload.about || "",
+            };
+        })
+        .addCase(updateProfileThunk.rejected, (store, {payload}) => {
             store.loading = false;
             store.error = payload;
         })
