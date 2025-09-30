@@ -5,6 +5,11 @@ import { loginWithGoogle, login, getCurrent, logout } from "./auth-thunks";
 const initialState = {
     token: "",
     user: null,
+    profile: {
+        username: "",
+        website: "",
+        about: "",
+    },
     loading: false,
     error: null,
 };
@@ -12,6 +17,11 @@ const initialState = {
 const authSlice = createSlice({
     name: "auth",
     initialState,
+    reducers: {
+        updateProfile: (state, { payload }) => {
+            state.profile = { ...state.profile, ...payload };
+        },
+    },
     extraReducers: builder => {
         builder.addCase(loginWithGoogle.pending, (store)=> {
             store.loading = true;
@@ -61,4 +71,5 @@ const authSlice = createSlice({
     }
 });
 
+export const { updateProfile } = authSlice.actions;
 export default authSlice.reducer;

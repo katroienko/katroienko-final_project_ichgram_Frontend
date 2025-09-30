@@ -1,21 +1,34 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 
 import Button from "../Button/Button";
+import { updateProfile } from "../../../redux/auth/auth-slice";
+import { selectProfile } from "../../../redux/auth/auth-selectors";
 
 import styles from "./EditProfileForm.module.css";
 
 export default function EditProfileForm() {
-const handleNewPhoto = () => {
-  console.log("Натиснули кнопку New photo");
-  // тут можна відкрити input type="file" або модальне вікно
-};
+  const dispatch = useDispatch();
+  const profileData = useSelector(selectProfile);
+
+  const handleNewPhoto = () => {
+    console.log("Натиснули кнопку New photo");
+    // тут можна відкрити input type="file" або модальне вікно
+  };
 
   const [form, setForm] = useState({
-    username: "ichschool",
-    website: "https://bit.ly/3rpilbh",
-    about:
-      "• Гарантия помощи с трудоустройством в ведущие IT-компании\n• Выпускники зарабатывают от 45k евро\nБЕСПЛАТНАЯ",
+    username: "",
+    website: "",
+    about: "",
   });
+
+  useEffect(() => {
+    setForm({
+      username: profileData.username || "",
+      website: profileData.website || "",
+      about: profileData.about || "",
+    });
+  }, [profileData]);
 
   const ABOUT_LIMIT = 150;
 
@@ -26,8 +39,8 @@ const handleNewPhoto = () => {
 
   const onSubmit = (e) => {
     e.preventDefault();
-    // TODO: відправка на бекенд
-    console.log("Save:", form);
+    dispatch(updateProfile(form));
+    console.log("Profile saved:", form);
   };
 
   const aboutCount = form.about.length;

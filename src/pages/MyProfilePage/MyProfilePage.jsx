@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import PageLayout from '../../shared/components/PageLayout/PageLayout.jsx'
 import Sidebar from '../../shared/components/Sidebar/Sidebar.jsx'
 import PostsIch from '../../shared/components/PostsIch/PostsIch.jsx'
@@ -6,12 +7,14 @@ import Button from '../../shared/components/Button/Button.jsx'
 import MyPosts from '../../shared/components/MyPosts/MyPosts.jsx'
 import Modal from '../../shared/components/Modal/Modal.jsx'
 import AddPost from '../../shared/components/AddPost/AddPost.jsx'
+import { selectProfile } from '../../redux/auth/auth-selectors';
 
 import styles from './MyProfilePage.module.css'
 import { Link } from 'react-router-dom'
 
 function MyProfilePage() {
     const [showAddPost, setShowAddPost] = useState(false);
+    const profile = useSelector(selectProfile);
 
     return (
         <PageLayout title="My Profile" description="My Profile">
@@ -26,7 +29,7 @@ function MyProfilePage() {
 
                     <div className={styles.infoMain}>
                         <div className={styles.infoButtons}>
-                            <p>Username</p>
+                            <p>{profile.username || "Username"}</p>
                             <Button
                                 className={styles.btn}
                                 onClick={() => setShowAddPost(true)}
@@ -43,16 +46,20 @@ function MyProfilePage() {
                         </div>
 
                         <div className={styles.garaties}>
-                            <p>• Гарантия помощи с трудоустройством в ведущие IT-компании</p>
-                            <p>• Выпускники зарабатывают от 45к евро</p>
-                            <p>БЕСПЛАТНАЯ</p>
-                            <a
-                                href="https://itcareerhub.de/ru"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                bit.ly/3rpiIbh
-                            </a>
+                            {profile.about && (
+                                <div style={{whiteSpace: 'pre-line'}}>
+                                    {profile.about}
+                                </div>
+                            )}
+                            {profile.website && (
+                                <a
+                                    href={profile.website}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {profile.website}
+                                </a>
+                            )}
                         </div>
                     </div>
                 </div>
