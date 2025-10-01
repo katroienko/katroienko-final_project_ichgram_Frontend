@@ -193,3 +193,35 @@ D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-
   - ✅ Адаптивний дизайн
 
   Система готова до використання! Користувачі тепер можуть створювати, переглядати, лайкати, коментувати, редагувати та видаляти свої пости через зручний інтерфейс.
+
+
+  document.querySelector("#root > main > div > div > div:nth-child(4) > div")
+
+  /html/body/div/main/div/div/div[4]/div
+
+      --content-margin-x: 1rem;
+    --content-margin-y: 1rem;
+    --font-family: "Roboto", "Inter", system-ui, -apple-system, "Segoe UI",
+    Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    --third-family: "Inter", system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    --second-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+    --radius: 16px;
+    --border: #e6e6e6;
+    --bg: #fff;
+    --muted: #6b7280;
+    --text: #0f172a;
+    --primary: #0ea5e9;
+    --primary-contrast: #fff;
+    --sidebar-w: 244px;
+    margin: 0;
+    box-sizing: border-box;
+    list-style: none;
+    background-color: rgb(255, 255, 255);
+    width: min(1200px, 96vw);
+    height: min(90vh, 900px);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 20px 60px;
+    padding: 0px;
+    position: relative;

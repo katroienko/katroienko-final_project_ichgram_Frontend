@@ -122,42 +122,44 @@
 
 /* Post Menu Styles */
 .postMenu {
-  padding: 20px;
+  padding: 0;
   text-align: center;
-  max-width: 300px;
-  margin: 0 auto;
-}
-
-.postMenu h3 {
-  margin: 0 0 20px 0;
-  font-size: 18px;
-  font-weight: 600;
+  min-width: 400px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .menuButton {
   display: block;
   width: 100%;
-  padding: 12px;
-  margin-bottom: 10px;
+  padding: 12px 16px;
+  margin: 0;
   border: none;
-  background-color: #f3f4f6;
-  border-radius: 8px;
-  font-size: 16px;
+  border-bottom: 1px solid #dbdbdb;
+  background-color: #fff;
+  font-size: 14px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.15s;
+  font-weight: 400;
+  text-align: center;
+}
+
+.menuButton:last-child {
+  border-bottom: none;
 }
 
 .menuButton:hover {
-  background-color: #e5e7eb;
+  background-color: #fafafa;
 }
 
 .deleteButton {
-  background-color: #fef2f2 !important;
-  color: #dc2626;
+  color: #ed4956;
+  font-weight: 700;
 }
 
 .deleteButton:hover {
-  background-color: #fee2e2 !important;
+  background-color: #fafafa !important;
 }
 
 /* Edit Form Styles */

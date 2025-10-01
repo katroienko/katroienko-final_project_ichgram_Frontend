@@ -275,9 +275,24 @@ export default function MyPosts() {
       </Modal>
 
       {/* Post Menu Modal */}
-      <Modal isOpen={showPostMenu} onClose={() => setShowPostMenu(false)}>
+      <Modal
+        isOpen={showPostMenu}
+        onClose={() => setShowPostMenu(false)}
+        showCloseButton={false}
+        customModalStyle={{
+          width: 'auto',
+          height: 'auto',
+          maxWidth: '400px',
+          maxHeight: '80vh'
+        }}
+      >
         <div className={styles.postMenu}>
-          <h3>Post Options</h3>
+          <button
+            onClick={handleDeletePost}
+            className={styles.menuButton + ' ' + styles.deleteButton}
+          >
+            Delete
+          </button>
           <button
             onClick={() => {
               setEditingPost(true);
@@ -288,10 +303,16 @@ export default function MyPosts() {
             Edit
           </button>
           <button
-            onClick={handleDeletePost}
-            className={styles.menuButton + ' ' + styles.deleteButton}
+            onClick={() => setShowPostMenu(false)}
+            className={styles.menuButton}
           >
-            Delete
+            Go to post
+          </button>
+          <button
+            onClick={() => setShowPostMenu(false)}
+            className={styles.menuButton}
+          >
+            Copy link
           </button>
           <button
             onClick={() => setShowPostMenu(false)}
