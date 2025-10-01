@@ -4,7 +4,7 @@ import styles from "./PageLayout.module.css";
 const PageLayout = ({ title, description, children }) => {
   useEffect(() => {
     // title
-    document.title = title ? `${title} | MyWebsite` : "MyWebsite";
+    document.title = title ? `${title} | Ich Gram` : "Ich Gram";
 
     // meta description
     if (description) {

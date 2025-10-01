@@ -3,7 +3,7 @@ import Donate from "../../modules/Donate/Donate"
 
 function DonatePage() {
   return (
-    <PageLayout> 
+    <PageLayout title="Donate Page" description="Donate Page"> 
                <Donate/>
     </PageLayout>
   )

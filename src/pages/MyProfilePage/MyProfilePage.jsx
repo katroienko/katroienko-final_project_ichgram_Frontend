@@ -30,7 +30,7 @@ function MyProfilePage() {
 
                 <div className={styles.info}>
                     <figure className={styles.UserLogo}>
-                        <img src={profile.photo || "myPosts/catcode.jpg"} alt="profile" />
+                        <img src={profile.photo || "SectionButton.jpg"} alt="profile" />
                     </figure>
 
                     <div className={styles.infoMain}>
