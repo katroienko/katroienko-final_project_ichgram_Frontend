@@ -20,19 +20,23 @@ export default function EditProfileForm() {
     about: "",
   });
 
-  const handleNewPhoto = async () => {
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState(null);
+
+  const handleNewPhoto = () => {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'image/*';
-    input.onchange = async (e) => {
+    input.onchange = (e) => {
       const file = e.target.files[0];
       if (file && file.type.startsWith('image/')) {
-        try {
-          await dispatch(uploadProfilePhotoThunk(file)).unwrap();
-          console.log("Photo uploaded successfully");
-        } catch (error) {
-          console.error("Error uploading photo:", error);
-        }
+        setSelectedPhoto(file);
+        // Create preview URL
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setPhotoPreview(reader.result);
+        };
+        reader.readAsDataURL(file);
       }
     };
     input.click();
@@ -44,6 +48,8 @@ export default function EditProfileForm() {
       website: profileData.website || "",
       about: profileData.about || "",
     });
+    setPhotoPreview(null);
+    setSelectedPhoto(null);
   }, [profileData]);
 
   const ABOUT_LIMIT = 150;
@@ -56,6 +62,13 @@ export default function EditProfileForm() {
   const onSubmit = async (e) => {
     e.preventDefault();
     try {
+      // First, upload photo if selected
+      if (selectedPhoto) {
+        await dispatch(uploadProfilePhotoThunk(selectedPhoto)).unwrap();
+        console.log("Photo uploaded successfully");
+      }
+
+      // Then update profile data
       await dispatch(updateProfileThunk(form)).unwrap();
       console.log("Profile saved successfully:", form);
       navigate("/myprofile");
@@ -74,7 +87,7 @@ export default function EditProfileForm() {
         <div className={styles.headerRow}>
           <div className={styles.brandBlock}>
             <div className={styles.UserImg}>
-                <img src={profileData.photo || "logoEditForm.png"} alt="profile" />
+                <img src={photoPreview || profileData.photo || "logoEditForm.png"} alt="profile" />
             </div>
            </div>
 

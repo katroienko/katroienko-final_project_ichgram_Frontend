@@ -5,7 +5,7 @@ import styles from "./MyPosts.module.css";
 
 import { getCurrentUserPosts, likePost, addComment, deleteComment, updatePost, deletePost } from "../../../redux/posts/posts-thunks";
 import { selectMyPosts, selectPostsLoading } from "../../../redux/posts/posts-selectors";
-import { selectIsAuthenticated, selectUser } from "../../../redux/auth/auth-selectors";
+import { selectIsAuthenticated, selectUser, selectProfile } from "../../../redux/auth/auth-selectors";
 
 export default function MyPosts() {
   const dispatch = useDispatch();
@@ -13,6 +13,7 @@ export default function MyPosts() {
   const loading = useSelector(selectPostsLoading);
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const currentUser = useSelector(selectUser);
+  const profileData = useSelector(selectProfile);
 
   const [active, setActive] = useState(null);
   const [commentText, setCommentText] = useState("");
@@ -150,7 +151,7 @@ export default function MyPosts() {
 
             <aside className={styles.igSidebar}>
               <header className={styles.igHeader}>
-                <img className={styles.igAvatar} src="/avatar.jpg" alt="" />
+                <img className={styles.igAvatar} src={profileData.photo || "/avatar.jpg"} alt="" />
                 <div className={styles.igAuthorBlock}>
                   <div className={styles.igAuthor}>
                     {active.author?.fullName || active.author?.username}
@@ -306,119 +307,3 @@ export default function MyPosts() {
 }
 
 
-
-// import { useState } from "react";
-// import styles from "./MyPosts.module.css";
-
-// const posts = [
-//   {
-//     id: 1,
-//     src: "myPosts/awsmeetup.jpg",
-//     author: "KATcode",
-//     caption: "AWS Meetup 🚀 — круті ідеї від студентів!",
-//   },
-//   {
-//     id: 2,
-//     src: "myPosts/44.jpg",
-//     author: "KATcode",
-//     caption: "Наш проєкт буде на Web Summit 2024 🟣",
-//   },
-//   {
-//     id: 3,
-//     src: "postsIch/3.jpg",
-//     author: "KATcode",
-//     caption: "Networking у Мюнхені 🌍",
-//   },
-//   {
-//     id: 4,
-//     src: "myPosts/google.jpg",
-//     author: "KATcode",
-//     caption: "Візит до Google Campus ✨",
-//   },
-//   {
-//     id: 5,
-//     src: "myPosts/google.jpg",
-//     author: "KATcode",
-//     caption: "Ще одна зустріч у Google ☕",
-//   },
-//   {
-//     id: 6,
-//     src: "postsIch/6.jpg",
-//     author: "KATcode",
-//     caption: "Життя студентів IT Career Hub ❤️",
-//   },
-// ];
-
-// function MyPosts() {
-//   const [active, setActive] = useState(null);
-
-//   return (
-//     <>
-//       <div className={styles.interstsGalleryWrapper}>
-//         {posts.map((p) => (
-//           <figure
-//             key={p.id}
-//             className={styles.card}
-//             onClick={() => setActive(p)}
-//           >
-//             <img src={p.src} alt={p.caption} />
-//           </figure>
-//         ))}
-//       </div>
-
-//       {active && (
-//         <div className={styles.backdrop} onClick={() => setActive(null)}>
-//           <div
-//             className={styles.modal}
-//             onClick={(e) => e.stopPropagation()} // щоб клік всередині не закривав
-//           >
-//             <div className={styles.viewer}>
-//               <img src={active.src} alt={active.caption} />
-//             </div>
-//             <aside className={styles.post}>
-//               <header className={styles.postHeader}>
-//                 <div className={styles.author}>{active.author}</div>
-//               </header>
-//               <div className={styles.postBody}>{active.caption}</div>
-//             </aside>
-//           </div>
-//         </div>
-//       )}
-//     </>
-//   );
-// }
-
-// export default MyPosts;
-
-
-
-// import styles from './MyPosts.module.css'
-
-
-
-// function MyPosts() {
-//     return (
-//         <div className={styles.interstsGalleryWrapper}>
-//             <figure className={styles.card}>
-//                 <img src="myPosts/awsmeetup.jpg" alt="" />
-//             </figure>
-//             <figure className={styles.card}>
-//                 <img src="myPosts/44.jpg" alt="" />
-//             </figure>
-//             <figure className={styles.card}>
-//                 <img src="postsIch/3.jpg" alt="" />
-//             </figure>
-//             <figure className={styles.card}>
-//                 <img src="myPosts/google.jpg" alt="" />
-//             </figure>
-//             <figure className={styles.card}>
-//                 <img src="myPosts/google.jpg" alt="" />
-//             </figure>
-//             <figure className={styles.card}>
-//                 <img src="postsIch/6.jpg" alt="" />
-//             </figure>
-//         </div>
-//     )
-// }
-
-// export default MyPosts;
