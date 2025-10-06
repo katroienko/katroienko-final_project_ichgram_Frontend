@@ -291,3 +291,41 @@ D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-
   - Додано loading/empty states
 
   Тепер коли користувач лайкає пост, коментує або підписується - автоматично створюється notification який відображається в панелі Notifications.
+
+  Backend:
+
+Message.ts — модель сообщений
+
+messages.service.ts — сервисы для работы с сообщениями
+
+messages.controller.ts и messages.router.ts — REST API
+
+Обновлён wsServer.ts — Socket.io с rooms для приватных чатов
+
+Frontend:
+
+socket.js — утилита для работы с Socket.io
+
+messages-api.js — REST API клиент
+
+Redux: messages-slice.js, messages-thunks.js, messages-selectors.js
+
+Небольшие компоненты:
+
+UsersList — список пользователей
+
+ChatWindow — окно чата
+
+MessageList — список сообщений с автопрокруткой
+
+MessageInput — поле ввода с отправкой по Enter
+
+Обновлён MessagesPage.jsx — интеграция Socket.io
+
+Функционал:
+
+Обмен сообщениями в реальном времени через Socket.io rooms
+
+История сообщений из базы данных
+
+Автоматическая прокрутка к новым сообщениям

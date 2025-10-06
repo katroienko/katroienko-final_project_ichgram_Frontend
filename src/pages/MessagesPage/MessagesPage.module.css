@@ -184,6 +184,17 @@ p span {
 
 .imgSmall {
     margin-right: 11px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.imgSmall img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .boxMessage {
@@ -205,6 +216,7 @@ p span {
 .chatCartMessageBlue {
     display: flex;
     margin-right: 16px;
+    margin-bottom: 17px;
     align-items: center;
 
 

@@ -1,35 +1,91 @@
 import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import PageLayout from "../../shared/components/PageLayout/PageLayout"
 
 import Sidebar from "../../shared/components/Sidebar/Sidebar";
+import UsersList from "../../shared/components/UsersList/UsersList";
+import ChatWindow from "../../shared/components/ChatWindow/ChatWindow";
 import { selectProfile, selectUser } from "../../redux/auth/auth-selectors";
-import usersApi from "../../shared/api/users-api";
+import { selectActiveConversation } from "../../redux/messages/messages-selectors";
+import { getConversation } from "../../redux/messages/messages-thunks";
+import { addMessageToConversation, setActiveChatUser } from "../../redux/messages/messages-slice";
+import { getProfile } from "../../redux/auth/auth-thunks";
+import {
+  connectSocket,
+  disconnectSocket,
+  joinRoom,
+  sendMessage,
+  onReceiveMessage,
+  offReceiveMessage
+} from "../../shared/utils/socket";
 
 import styles from "./MessagesPage.module.css"
 
 function MessagesPage() {
+    const dispatch = useDispatch();
     const profile = useSelector(selectProfile);
     const currentUser = useSelector(selectUser);
-    const [users, setUsers] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const messages = useSelector(selectActiveConversation);
+    const [selectedUser, setSelectedUser] = useState(null);
 
+    // Завантаження профілю при монтуванні
     useEffect(() => {
-        const fetchUsers = async () => {
-            try {
-                const { data } = await usersApi.getAllUsers();
-                // Фільтруємо поточного користувача зі списку
-                const filteredUsers = data.filter(user => user._id !== currentUser?._id);
-                setUsers(filteredUsers);
-            } catch (error) {
-                console.error('Failed to fetch users:', error);
-            } finally {
-                setLoading(false);
-            }
+        if (currentUser?._id) {
+            dispatch(getProfile());
+        }
+    }, [currentUser, dispatch]);
+
+    // Підключення Socket.io при монтуванні компонента
+    useEffect(() => {
+        if (currentUser?._id) {
+            connectSocket();
+        }
+
+        return () => {
+            offReceiveMessage();
+            disconnectSocket();
+        };
+    }, [currentUser]);
+
+    // Приєднання до кімнати при виборі користувача
+    useEffect(() => {
+        if (currentUser?._id && selectedUser?._id) {
+            joinRoom(currentUser._id, selectedUser._id);
+
+            // Завантаження історії повідомлень
+            dispatch(getConversation(selectedUser._id));
+        }
+    }, [selectedUser, currentUser, dispatch]);
+
+    // Слухання нових повідомлень через Socket.io
+    useEffect(() => {
+        onReceiveMessage((message) => {
+            console.log("Received message:", message);
+            dispatch(addMessageToConversation(message));
+        });
+
+        return () => {
+            offReceiveMessage();
+        };
+    }, [dispatch]);
+
+    const handleUserSelect = (user) => {
+        setSelectedUser(user);
+        dispatch(setActiveChatUser(user._id));
+    };
+
+    const handleSendMessage = (text) => {
+        if (!selectedUser || !currentUser) return;
+
+        const messageData = {
+            sender: currentUser._id,
+            recipient: selectedUser._id,
+            text
         };
 
-        fetchUsers();
-    }, [currentUser]);
+        // Відправка через Socket.io
+        sendMessage(messageData.sender, messageData.recipient, messageData.text);
+    };
 
     return (
         <PageLayout title="Messages Page" description="MessagesPage">
@@ -39,67 +95,20 @@ function MessagesPage() {
                 <div className={styles.messagesBar}>
                     <h1 className={styles.header}>{profile.username || "User"}</h1>
 
-                    {loading ? (
-                        <div>Loading users...</div>
-                    ) : (
-                        users.map(user => (
-                            <div key={user._id} className={styles.messageCart}>
-                                <div className={styles.img}>
-                                    <img
-                                        src={user.profile?.photo || "/avatarVictoria.jpg"}
-                                        alt={user.username}
-                                    />
-                                </div>
-                                <div className={styles.info}>
-                                    <p><span>{user.username}</span></p>
-                                    <div className={styles.messageRow}>
-                                        <p>{user.fullName}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        ))
-                    )}
-
+                    <UsersList
+                        onUserSelect={handleUserSelect}
+                        selectedUserId={selectedUser?._id}
+                    />
                 </div>
 
-                <div className={styles.messegesChat}>
-                    <div className={styles.chatHeader}>
-                        <div className={styles.img}><img src="/avatarVictoria.jpg" alt="avatar" />
-                        </div>
-                        <p>sascha</p>
-                    </div>
-
-                    <div className={styles.mainChat}>
-                        <div className={styles.imgBig}><img src="avatarBig.jpg" alt="avatar" />
-                        </div>
-                        <p>nikita</p>
-                        <p><span>sacha ICHgram</span></p>
-
-                        <button className={styles.buttonGrey}>View profile</button>
-                        <div className={styles.time}>Jun 26, 2024, 08:49 PM.</div>
-                    </div>
-
-                    <div className={styles.chatCartMessage}>
-                        <div className={styles.imgSmall}><img src="/imgSmall.jpg" alt="avatar" />
-                        </div>
-                        <div className={styles.boxMessage}>
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit Seeiusmodtempor incididunt ut labore et dolore magna aliqua.
-                        </div>
-                    </div>
-
-                    <div className={styles.chatCartMessageBlue}>
-                        <div className={styles.imgSmall}><img src="/messages/ichChat.jpg" alt="avatar" />
-                        </div>
-                        <div className={styles.boxMessageBlue}>
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit Seeiusmodtempor incididunt ut labore et dolore magna aliqua.
-                        </div>
-                    </div>
-
-                    <input type="text"  className={styles.input} placeholder="Write message"/>
-
-
-                </div>
-
+                <ChatWindow
+                    selectedUser={selectedUser}
+                    messages={messages}
+                    onSendMessage={handleSendMessage}
+                    currentUserId={currentUser?._id}
+                    currentUserProfile={profile}
+                    styles={styles}
+                />
 
             </div>
         </PageLayout>
