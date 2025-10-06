@@ -1,6 +1,8 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
-import { Home, Search, Compass, MessageCircle, Heart, PlusSquare, User } from "lucide-react";
+import { useDispatch } from "react-redux";
+import { Home, Search, Compass, MessageCircle, Heart, PlusSquare, User, LogOut } from "lucide-react";
+import { logout } from "../../../redux/auth/auth-thunks";
 import Ichgram from "../ichgram/ichgram";
 import SearchDrawer from "../SearchDrawer/SearchDrawer";
 import NotificationsDrawer from "../NotificationsDrawer/NotificationsDrawer";
@@ -11,6 +13,17 @@ function Sidebar() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const asideRef = useRef(null);
   const location = useLocation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await dispatch(logout()).unwrap();
+      navigate('/login');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
 
   // виставляємо --sidebar-w = фактичній ширині сайдбару
   useEffect(() => {
@@ -94,6 +107,15 @@ function Sidebar() {
         <Link className={styles.link} to="/editporfile"><PlusSquare /> <span>Edit profile</span></Link>
         <Link className={styles.link} to="/interest"><PlusSquare /> <span>Interest</span></Link>
         <Link className={styles.link} to="/donate"><PlusSquare /> <span>Donate</span></Link>
+
+        {/* Logout button */}
+        <button
+          type="button"
+          className={styles.link}
+          onClick={handleLogout}
+        >
+          <LogOut /> <span>Logout</span>
+        </button>
       </nav>
 
       <SearchDrawer open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />

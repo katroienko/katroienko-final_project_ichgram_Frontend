@@ -1,6 +1,6 @@
 import {createSlice} from "@reduxjs/toolkit";
 
-import { loginWithGoogle, login, getCurrent, logout, getProfile, updateProfileThunk, uploadProfilePhotoThunk } from "./auth-thunks";
+import { loginWithGoogle, login, getCurrent, logout, getProfile, updateProfileThunk, uploadProfilePhotoThunk, followUser, unfollowUser } from "./auth-thunks";
 
 const initialState = {
     token: "",
@@ -114,6 +114,16 @@ const authSlice = createSlice({
         .addCase(uploadProfilePhotoThunk.rejected, (store, {payload}) => {
             store.loading = false;
             store.error = payload;
+        })
+        .addCase(followUser.fulfilled, (store, {payload}) => {
+            if (store.user) {
+                store.user.following = payload.following;
+            }
+        })
+        .addCase(unfollowUser.fulfilled, (store, {payload}) => {
+            if (store.user) {
+                store.user.following = payload.following;
+            }
         })
     }
 });

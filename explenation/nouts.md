@@ -1,4 +1,16 @@
 
+"fullName": "Roienko Kateryna",
+"email": "roienkokateryna@gmail.com",
+"password": "123456B+",
+"username": "catcode"
+
+
+
+max@gmail.com
+Maximilian Shmidt
+123456B+
+
+
 щоб в закладці був опис сторінки
 
 Підключена можливість донатів з допомогою системи електронних платежів страйп
@@ -225,3 +237,18 @@ D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-
     box-shadow: rgba(0, 0, 0, 0.35) 0px 20px 60px;
     padding: 0px;
     position: relative;
+
+
+      3. instance.js - додала axios interceptor:
+    - Автоматично додає Bearer token до всіх запитів
+    - Витягує token з localStorage (redux-persist)
+    D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-auth\animal-eshop-admin\src\shared\api\instance.js
+    
+
+
+ -  import { Home, Search, Compass, MessageCircle, Heart, PlusSquare, User } from "lucide-react";        
+
+  Кнопка Follow в PostCard2:
+  - В компоненті PostCard2 є кнопка з текстом "follow"
+  - При натисканні на цю кнопку користувач повинен підписатися на автора поста
+  - Якщо вже підписаний - відписатися (toggle логіка)

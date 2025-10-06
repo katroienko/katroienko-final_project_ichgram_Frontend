@@ -1,6 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { loginUserApi, logoutUserApi, getCurrentUserApi, confirmGoogleOauthApi, getProfileApi, updateProfileApi, uploadProfilePhotoApi } from "../../shared/api/auth-api";
+import usersApi from "../../shared/api/users-api";
 
 export const loginWithGoogle = createAsyncThunk(
     "auth/login-with-google",
@@ -90,6 +91,32 @@ export const uploadProfilePhotoThunk = createAsyncThunk(
             const store = getState();
             const data = await uploadProfilePhotoApi(photoFile, store.auth.token);
             return data.photoUrl;
+        }
+        catch(error) {
+            return rejectWithValue(error.response?.data?.message || error.message);
+        }
+    }
+)
+
+export const followUser = createAsyncThunk(
+    "auth/followUser",
+    async(userId, {rejectWithValue}) => {
+        try {
+            const { data } = await usersApi.followUser(userId);
+            return { userId, following: data.following };
+        }
+        catch(error) {
+            return rejectWithValue(error.response?.data?.message || error.message);
+        }
+    }
+)
+
+export const unfollowUser = createAsyncThunk(
+    "auth/unfollowUser",
+    async(userId, {rejectWithValue}) => {
+        try {
+            const { data } = await usersApi.unfollowUser(userId);
+            return { userId, following: data.following };
         }
         catch(error) {
             return rejectWithValue(error.response?.data?.message || error.message);

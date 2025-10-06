@@ -57,7 +57,8 @@
     border: none;
     cursor: pointer;
     padding: 8px;
-    color: #8e8e8e;
+    color: #0095F6;
+    font-weight: 600;
 }
 
 .postImage {

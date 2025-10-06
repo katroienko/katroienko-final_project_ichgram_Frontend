@@ -1,77 +1,62 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import PageLayout from '../../shared/components/PageLayout/PageLayout'
 import Sidebar from '../../shared/components/Sidebar/Sidebar'
 import PostCard2 from '../../shared/components/PostCard2/PostCard2'
+import { getAllPosts } from '../../redux/posts/posts-thunks'
+import { selectAllPosts, selectPostsLoading, selectPostsError } from '../../redux/posts/posts-selectors'
 
 import styles from './MainPage2.module.css'
 
 
 
 function MainPage2() {
-     const [posts] = useState([
-    {
-      id: 1,
-      image: 'public/trees.jpg',
-      user: {
-        avatar: 'myPosts/catcode.jpg',
-        name: 'john_doe',
-        verified: false
-      },
-      likes: 142,
-      comments: 8,
-      timestamp: '2h'
-    },
-    {
-      id: 2,
-      image: 'public/trees.jpg',
-      user: {
-        avatar: 'myPosts/catcode.jpg',
-        name: 'nature_lover',
-        verified: true
-      },
-      likes: 89,
-      comments: 12,
-      timestamp: '4h'
-    },
-    {
-      id: 3,
-      image: 'public/trees.jpg',
-      user: {
-        avatar: 'myPosts/catcode.jpg',
-        name: 'photo_artist',
-        verified: false
-      },
-      likes: 256,
-      comments: 23,
-      timestamp: '1d'
-    },
-    {
-      id: 4,
-      image: 'public/trees.jpg',
-      user: {
-        avatar: 'myPosts/catcode.jpg',
-        name: 'travel_gram',
-        verified: true
-      },
-      likes: 178,
-      comments: 15,
-      timestamp: '2d'
+    const dispatch = useDispatch();
+    const posts = useSelector(selectAllPosts);
+    const loading = useSelector(selectPostsLoading);
+    const error = useSelector(selectPostsError);
+
+    useEffect(() => {
+        dispatch(getAllPosts());
+    }, [dispatch]);
+
+    if (loading) {
+        return (
+            <PageLayout title="Main page" description="Main page">
+                <div className={styles.container}>
+                    <Sidebar />
+                    <main className={styles.main}>
+                        <div className={styles.loading}>Loading posts...</div>
+                    </main>
+                </div>
+            </PageLayout>
+        );
     }
-  ]);
+
+    if (error) {
+        return (
+            <PageLayout title="Main page" description="Main page">
+                <div className={styles.container}>
+                    <Sidebar />
+                    <main className={styles.main}>
+                        <div className={styles.error}>Error: {error}</div>
+                    </main>
+                </div>
+            </PageLayout>
+        );
+    }
 
     return (
         <PageLayout title="Main page" description="Main page">
-
             <div className={styles.container}>
                 <Sidebar />
                 <main className={styles.main}>
                     <div className={styles.postsGrid}>
                         {posts.map(post => (
-                            <PostCard2 key={post.id} post={post} />
+                            <PostCard2 key={post._id} post={post} />
                         ))}
                     </div>
-                
                 </main>
             </div>
         </PageLayout>

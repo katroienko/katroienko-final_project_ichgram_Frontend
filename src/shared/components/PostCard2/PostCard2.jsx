@@ -1,23 +1,101 @@
-import { useState } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { likePost } from '../../../redux/posts/posts-thunks';
+import { followUser, unfollowUser } from '../../../redux/auth/auth-thunks';
+import { selectUser } from '../../../redux/auth/auth-selectors';
 
 import styles from './PostCard2.module.css'
 
 
 function PostCard2({post}) {
-const [isLiked, setIsLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(post.likes);
+  const dispatch = useDispatch();
+  const currentUser = useSelector(selectUser);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const isFollowing = useMemo(() => {
+    if (!currentUser?.following || !post.author?._id) return false;
+    return currentUser.following.some(
+      (id) => id === post.author._id || id._id === post.author._id
+    );
+  }, [currentUser?.following, post.author?._id]);
+
+  const isOwnPost = useMemo(() => {
+    return currentUser?._id === post.author?._id;
+  }, [currentUser?._id, post.author?._id]);
+
+  // Трансформуємо дані з бази до формату компонента
+  const transformedPost = useMemo(() => {
+    const formatTimestamp = (createdAt) => {
+      const now = new Date();
+      const postDate = new Date(createdAt);
+      const diffMs = now - postDate;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMs / 3600000);
+      const diffDays = Math.floor(diffMs / 86400000);
+
+      if (diffMins < 60) return `${diffMins}m`;
+      if (diffHours < 24) return `${diffHours}h`;
+      if (diffDays < 7) return `${diffDays}d`;
+      return postDate.toLocaleDateString();
+    };
+
+    return {
+      id: post._id || post.id,
+      image: post.image,
+      user: {
+        avatar: post.author?.profile?.photo || post.user?.avatar || 'ichChat.jpg',
+        name: post.author?.username || post.author?.fullName || post.user?.name || 'Unknown',
+        verified: post.author?.verified || post.user?.verified || false
+      },
+      likes: post.likes?.length || post.likes || 0,
+      comments: post.comments?.length || post.comments || 0,
+      timestamp: post.createdAt ? formatTimestamp(post.createdAt) : post.timestamp || '0m',
+      caption: post.caption
+    };
+  }, [post]);
+
+  const isLiked = useMemo(() => {
+    if (Array.isArray(post.likes)) {
+      return post.likes.some(like => like === currentUser?._id || like._id === currentUser?._id);
+    }
+    return false;
+  }, [post.likes, currentUser]);
+
+  const [likeCount, setLikeCount] = useState(transformedPost.likes);
+
+  useEffect(() => {
+    setLikeCount(transformedPost.likes);
+  }, [transformedPost.likes]);
 
   const handleLike = () => {
-    if (isLiked) {
-      setLikeCount(prev => prev - 1);
+    if (post._id) {
+      dispatch(likePost(post._id));
     } else {
-      setLikeCount(prev => prev + 1);
+      // Локальна логіка для статичних постів
+      if (isLiked) {
+        setLikeCount(prev => prev - 1);
+      } else {
+        setLikeCount(prev => prev + 1);
+      }
     }
-    setIsLiked(!isLiked);
   };
 
   const handleBookmark = () => {
     // Bookmark functionality
+  };
+
+  const handleFollow = async () => {
+    if (!currentUser || isOwnPost) return;
+
+    try {
+      if (isFollowing) {
+        await dispatch(unfollowUser(post.author._id)).unwrap();
+      } else {
+        await dispatch(followUser(post.author._id)).unwrap();
+      }
+    } catch (error) {
+      console.error('Error following/unfollowing user:', error);
+    }
   };
 
   return (
@@ -25,29 +103,30 @@ const [isLiked, setIsLiked] = useState(false);
       <div className={styles.postHeader}>
         <div className={styles.userInfo}>
           <img
-            src={post.user.avatar}
-            alt={`${post.user.name}'s avatar`}
+            src={transformedPost.user.avatar}
+            alt={`${transformedPost.user.name}'s avatar`}
             className={styles.avatar}
           />
           <div className={styles.userDetails}>
             <span className={styles.username}>
-              {post.user.name}
-              {post.user.verified && <span className={styles.verified}>✓</span>}
+              {transformedPost.user.name}
+              {transformedPost.user.verified && <span className={styles.verified}>✓</span>}
             </span>
-            <span className={styles.timestamp}>{post.timestamp}</span>
+            <span className={styles.timestamp}>{transformedPost.timestamp}</span>
           </div>
         </div>
-        <button className={styles.moreButton}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="1" fill="currentColor" />
-            <circle cx="12" cy="5" r="1" fill="currentColor" />
-            <circle cx="12" cy="19" r="1" fill="currentColor" />
-          </svg>
-        </button>
+        {!isOwnPost && currentUser && (
+          <button
+            className={styles.moreButton}
+            onClick={handleFollow}
+          >
+            {isFollowing ? 'Following' : 'Follow'}
+          </button>
+        )}
       </div>
 
       <div className={styles.postImage}>
-        <img src={post.image} alt="Post content" />
+        <img src={transformedPost.image} alt="Post content" />
       </div>
 
       <div className={styles.postActions}>
@@ -87,18 +166,50 @@ const [isLiked, setIsLiked] = useState(false);
 
       <div className={styles.postStats}>
         <span className={styles.likes}>{likeCount.toLocaleString()} likes</span>
-        
+
         <div className={styles.caption}>
-          <span className={styles.username}>{post.user.name}</span>
-          <span className={styles.captionText}> {post.caption || "It's golden. Ponyboy!"}</span>
+          <span className={styles.username}>{transformedPost.user.name}</span>
+          <span className={styles.captionText}>
+            {' '}
+            {(() => {
+              const caption = transformedPost.caption || "It's golden. Ponyboy!";
+              const maxLength = 100;
+
+              if (caption.length <= maxLength) {
+                return caption;
+              }
+
+              if (isExpanded) {
+                return (
+                  <>
+                    {caption}{' '}
+                    <span
+                      className={styles.more}
+                      onClick={() => setIsExpanded(false)}
+                    >
+                      less
+                    </span>
+                  </>
+                );
+              }
+
+              return (
+                <>
+                  {caption.substring(0, maxLength)}...{' '}
+                  <span
+                    className={styles.more}
+                    onClick={() => setIsExpanded(true)}
+                  >
+                    more
+                  </span>
+                </>
+              );
+            })()}
+          </span>
         </div>
-        
-        <div className={styles.hashtags}>
-          heyyyyy &nbsp;&nbsp; | M... <span className={styles.more}>more</span>
-        </div>
-        
+
         <span className={styles.comments}>
-          View all {post.comments || 8} comments ({post.commentCount || 732})
+          View all {transformedPost.comments || 8} comments ({post.commentCount || 732})
         </span>
       </div>
     </article>
