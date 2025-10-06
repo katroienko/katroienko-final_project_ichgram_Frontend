@@ -6,11 +6,14 @@ import { logout } from "../../../redux/auth/auth-thunks";
 import Ichgram from "../ichgram/ichgram";
 import SearchDrawer from "../SearchDrawer/SearchDrawer";
 import NotificationsDrawer from "../NotificationsDrawer/NotificationsDrawer";
+import Modal from "../Modal/Modal";
+import AddPost from "../AddPost/AddPost";
 import styles from "./Sidebar.module.css";
 
 function Sidebar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [showAddPost, setShowAddPost] = useState(false);
   const asideRef = useRef(null);
   const location = useLocation();
   const dispatch = useDispatch();
@@ -78,20 +81,22 @@ function Sidebar() {
         </Link>
         
         {/* Notifications як кнопка, щоб не переходити на сторінку */}
-        <button 
-          type="button" 
-          className={`${styles.link} ${isNotificationsOpen ? styles.active : ""}`} 
+        <button
+          type="button"
+          className={`${styles.link} ${isNotificationsOpen ? styles.active : ""}`}
           onClick={() => setIsNotificationsOpen(true)}
         >
           <Heart /><span>Notifications</span>
         </button>
-        
-        <Link 
-          className={`${styles.link} ${location.pathname === "/main" ? styles.active : ""}`} 
-          to="/main"
+
+        {/* Create як кнопка, щоб відкривати модальне вікно */}
+        <button
+          type="button"
+          className={`${styles.link} ${showAddPost ? styles.active : ""}`}
+          onClick={() => setShowAddPost(true)}
         >
           <PlusSquare /> <span>Create</span>
-        </Link>
+        </button>
         
         <Link 
           className={`${styles.link} ${location.pathname === "/myprofile" ? styles.active : ""}`} 
@@ -101,11 +106,10 @@ function Sidebar() {
         </Link>
 
         {/* нові сторінки */}
-        <Link className={styles.link} to="/loginforadmin"><PlusSquare /> <span>Admin login</span></Link>
+        {/* <Link className={styles.link} to="/loginforadmin"><PlusSquare /> <span>Admin login</span></Link> */}
         <Link className={styles.link} to="/login"><PlusSquare /> <span>Login</span></Link>
         <Link className={styles.link} to="/otherprofile"><PlusSquare /> <span>Other profile</span></Link>
         <Link className={styles.link} to="/editporfile"><PlusSquare /> <span>Edit profile</span></Link>
-        <Link className={styles.link} to="/interest"><PlusSquare /> <span>Interest</span></Link>
         <Link className={styles.link} to="/donate"><PlusSquare /> <span>Donate</span></Link>
 
         {/* Logout button */}
@@ -120,6 +124,10 @@ function Sidebar() {
 
       <SearchDrawer open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
       <NotificationsDrawer open={isNotificationsOpen} onClose={() => setIsNotificationsOpen(false)} />
+
+      <Modal isOpen={showAddPost} onClose={() => setShowAddPost(false)} showCloseButton={true}>
+        <AddPost onClose={() => setShowAddPost(false)} />
+      </Modal>
     </aside>
   );
 }

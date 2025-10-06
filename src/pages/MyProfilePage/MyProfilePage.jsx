@@ -7,8 +7,10 @@ import Button from '../../shared/components/Button/Button.jsx'
 import MyPosts from '../../shared/components/MyPosts/MyPosts.jsx'
 import Modal from '../../shared/components/Modal/Modal.jsx'
 import AddPost from '../../shared/components/AddPost/AddPost.jsx'
-import { selectProfile } from '../../redux/auth/auth-selectors';
+import { selectProfile, selectUser } from '../../redux/auth/auth-selectors';
+import { selectMyPosts } from '../../redux/posts/posts-selectors';
 import { getProfile } from '../../redux/auth/auth-thunks';
+import { getCurrentUserPosts } from '../../redux/posts/posts-thunks';
 
 import styles from './MyProfilePage.module.css'
 import { Link } from 'react-router-dom'
@@ -17,9 +19,16 @@ function MyProfilePage() {
     const [showAddPost, setShowAddPost] = useState(false);
     const dispatch = useDispatch();
     const profile = useSelector(selectProfile);
+    const user = useSelector(selectUser);
+    const myPosts = useSelector(selectMyPosts);
+
+    const postsCount = myPosts?.length || 0;
+    const followersCount = user?.followers?.length || 0;
+    const followingCount = user?.following?.length || 0;
 
     useEffect(() => {
         dispatch(getProfile());
+        dispatch(getCurrentUserPosts());
     }, [dispatch]);
 
     return (
@@ -46,9 +55,9 @@ function MyProfilePage() {
                         </div>
 
                         <div className={styles.infoCount}>
-                            <p><span>129</span> posts</p>
-                            <p><span>9 993</span> followers</p>
-                            <p><span>59</span> following</p>
+                            <p><span>{postsCount}</span> posts</p>
+                            <p><span>{followersCount.toLocaleString()}</span> followers</p>
+                            <p><span>{followingCount}</span> following</p>
                         </div>
 
                         <div className={styles.garaties}>

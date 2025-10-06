@@ -7,7 +7,7 @@ import { selectUser } from '../../../redux/auth/auth-selectors';
 import styles from './PostCard2.module.css'
 
 
-function PostCard2({post}) {
+function PostCard2({post, onImageClick}) {
   const dispatch = useDispatch();
   const currentUser = useSelector(selectUser);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -61,22 +61,9 @@ function PostCard2({post}) {
     return false;
   }, [post.likes, currentUser]);
 
-  const [likeCount, setLikeCount] = useState(transformedPost.likes);
-
-  useEffect(() => {
-    setLikeCount(transformedPost.likes);
-  }, [transformedPost.likes]);
-
   const handleLike = () => {
-    if (post._id) {
+    if (post._id && currentUser) {
       dispatch(likePost(post._id));
-    } else {
-      // Локальна логіка для статичних постів
-      if (isLiked) {
-        setLikeCount(prev => prev - 1);
-      } else {
-        setLikeCount(prev => prev + 1);
-      }
     }
   };
 
@@ -126,7 +113,12 @@ function PostCard2({post}) {
       </div>
 
       <div className={styles.postImage}>
-        <img src={transformedPost.image} alt="Post content" />
+        <img
+          src={transformedPost.image}
+          alt="Post content"
+          onClick={onImageClick}
+          style={{ cursor: 'pointer' }}
+        />
       </div>
 
       <div className={styles.postActions}>
@@ -165,7 +157,7 @@ function PostCard2({post}) {
       </div>
 
       <div className={styles.postStats}>
-        <span className={styles.likes}>{likeCount.toLocaleString()} likes</span>
+        <span className={styles.likes}>{transformedPost.likes.toLocaleString()} likes</span>
 
         <div className={styles.caption}>
           <span className={styles.username}>{transformedPost.user.name}</span>

@@ -252,3 +252,42 @@ D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-
   - В компоненті PostCard2 є кнопка з текстом "follow"
   - При натисканні на цю кнопку користувач повинен підписатися на автора поста
   - Якщо вже підписаний - відписатися (toggle логіка)
+
+
+
+ Є компонент NotificationsDrawer, який відкривається як бічна панель. Знайшов його:
+ D:\it_hub\IT_HUB\Node-js\FINAL PROJECT\final_project_version_1\lesson-35-google-auth\animal-eshop-admin\src\shared\components\Sidebar\Sidebar.jsx:122
+
+   Backend:
+  1. Створити модель Notification (type: like/comment/follow, user (хто зробив дію), recipient (кому), post, createdAt)
+  2. При створенні лайка - додавати notification в базу
+  3. При створенні коментаря - додавати notification в базу
+  4. При follow - додавати notification в базу
+  5. Створити API endpoint GET /notifications для отримання сповіщень поточного користувача
+
+  Frontend:
+  1. Створити Redux (notifications-slice, notifications-thunks, notifications-selectors)
+  2. Створити notifications-api.js
+  3. Оновити NotificationsDrawer - замість хардкоджених даних використовувати дані з Redux
+  4. Показувати аватар користувача, ім'я, дію, час
+
+
+  
+  Backend:
+  - Створено модель Notification (types: like, comment, follow)
+  - Створено notifications.service.ts з усіма необхідними функціями
+  - При лайку поста → створюється notification
+  - При коментарі → створюється notification
+  - При follow → створюється notification
+  - Створено API: GET /api/notifications, PUT /api/notifications/:id/read, DELETE /api/notifications/:id
+  - Backend успішно збирається ✓
+
+  Frontend:
+  - Створено notifications-api.js
+  - Створено Redux (slice, thunks, selectors)
+  - Оновлено NotificationsDrawer - замість хардкоджених даних тепер завантажує реальні notifications з бази
+  - Додано форматування часу (2h, 4d, тощо)
+  - Додано відображення thumbnail поста для like/comment
+  - Додано loading/empty states
+
+  Тепер коли користувач лайкає пост, коментує або підписується - автоматично створюється notification який відображається в панелі Notifications.

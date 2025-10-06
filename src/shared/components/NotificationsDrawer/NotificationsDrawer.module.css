@@ -63,7 +63,7 @@
 
 .notificationItem {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   padding: 8px 0;
   border-bottom: 1px solid #f0f0f0;
@@ -104,4 +104,23 @@
 .time {
   color: #999;
   font-size: 12px;
+}
+
+.loading,
+.empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  color: #999;
+  font-size: 14px;
+}
+
+.postThumbnail {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
 }

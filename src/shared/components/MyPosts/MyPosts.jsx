@@ -29,40 +29,46 @@ export default function MyPosts() {
 
   const handleLike = async (postId) => {
     if (isAuthenticated) {
-      await dispatch(likePost(postId));
-      // Update the active post if it's currently displayed
-      if (active && active._id === postId) {
-        const updatedPost = posts.find(p => p._id === postId);
-        if (updatedPost) {
-          setActive(updatedPost);
+      try {
+        const result = await dispatch(likePost(postId)).unwrap();
+        if (active && active._id === postId) {
+          setActive(result);
         }
+      } catch (error) {
+        console.error('Failed to like post:', error);
       }
     }
   };
 
   const handleAddComment = async (postId) => {
     if (isAuthenticated && commentText.trim()) {
-      await dispatch(addComment({ postId, payload: { text: commentText } }));
-      setCommentText("");
-      // Update the active post if it's currently displayed
-      if (active && active._id === postId) {
-        const updatedPost = posts.find(p => p._id === postId);
-        if (updatedPost) {
-          setActive(updatedPost);
+      try {
+        const result = await dispatch(addComment({ postId, payload: { text: commentText } })).unwrap();
+        setCommentText("");
+        if (active && active._id === postId) {
+          setActive({
+            ...active,
+            comments: [...(active.comments || []), result.comment]
+          });
         }
+      } catch (error) {
+        console.error('Failed to add comment:', error);
       }
     }
   };
 
   const handleDeleteComment = async (commentId, postId) => {
     if (isAuthenticated) {
-      await dispatch(deleteComment({ commentId, postId }));
-      // Update the active post if it's currently displayed
-      if (active && active._id === postId) {
-        const updatedPost = posts.find(p => p._id === postId);
-        if (updatedPost) {
-          setActive(updatedPost);
+      try {
+        await dispatch(deleteComment({ commentId, postId })).unwrap();
+        if (active && active._id === postId) {
+          setActive({
+            ...active,
+            comments: active.comments.filter(c => c._id !== commentId)
+          });
         }
+      } catch (error) {
+        console.error('Failed to delete comment:', error);
       }
     }
   };
@@ -251,9 +257,9 @@ export default function MyPosts() {
                 <div className={styles.igLikes}>
                   {active.likes?.length || 0} likes
                 </div>
-                <div className={styles.igTime}>
+                {/* <div className={styles.igTime}>
                   {new Date(active.createdAt).toLocaleDateString()}
-                </div>
+                </div> */}
                 <div className={styles.igAddComment}>
                   <input
                     placeholder="Add a comment…"

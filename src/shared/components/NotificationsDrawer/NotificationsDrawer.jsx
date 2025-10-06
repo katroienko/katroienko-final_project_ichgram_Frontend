@@ -1,9 +1,22 @@
 import React, { useEffect, useRef } from "react";
 import ReactDOM from "react-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { getNotifications } from "../../../redux/notifications/notifications-thunks";
+import { selectNotifications, selectNotificationsLoading } from "../../../redux/notifications/notifications-selectors";
 import styles from "./NotificationsDrawer.module.css";
 
 export default function NotificationsDrawer({ open, onClose }) {
   const containerRef = useRef(null);
+  const dispatch = useDispatch();
+  const notifications = useSelector(selectNotifications);
+  const loading = useSelector(selectNotificationsLoading);
+
+  // Завантажуємо notifications при відкритті
+  useEffect(() => {
+    if (open) {
+      dispatch(getNotifications());
+    }
+  }, [open, dispatch]);
 
   // Закриваємо по ESC
   useEffect(() => {
@@ -28,33 +41,34 @@ export default function NotificationsDrawer({ open, onClose }) {
 
   if (!open) return null;
 
-  // Фейкові дані для нотифікацій
-  const notifications = [
-    {
-      id: 1,
-      user: "john_doe",
-      avatar: "/api/placeholder/40/40",
-      action: "liked your photo",
-      time: "2h",
-      isFollowRequest: false
-    },
-    {
-      id: 2,
-      user: "nature_lover",
-      avatar: "/api/placeholder/40/40", 
-      action: "started following you",
-      time: "4h",
-      isFollowRequest: false
-    },
-    {
-      id: 3,
-      user: "photo_artist",
-      avatar: "/api/placeholder/40/40",
-      action: "liked your photo",
-      time: "1d",
-      isFollowRequest: false
+  // Форматування часу
+  const formatTime = (createdAt) => {
+    const now = new Date();
+    const notificationDate = new Date(createdAt);
+    const diffMs = now - notificationDate;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 60) return `${diffMins}m`;
+    if (diffHours < 24) return `${diffHours}h`;
+    if (diffDays < 7) return `${diffDays}d`;
+    return notificationDate.toLocaleDateString();
+  };
+
+  // Форматування тексту action
+  const getActionText = (type) => {
+    switch (type) {
+      case 'like':
+        return 'liked your photo';
+      case 'comment':
+        return 'commented on your photo';
+      case 'follow':
+        return 'started following you';
+      default:
+        return 'interacted with you';
     }
-  ];
+  };
 
   return ReactDOM.createPortal(
     <div className={styles.backdrop} onClick={onClose}>
@@ -68,26 +82,39 @@ export default function NotificationsDrawer({ open, onClose }) {
         </header>
 
         <div className={styles.body}>
-          <div className={styles.section}>
-            <h3 className={styles.sectionTitle}>Recent</h3>
-            
-            {notifications.map((notification) => (
-              <div key={notification.id} className={styles.notificationItem}>
-                <img 
-                  src={notification.avatar} 
-                  alt={`${notification.user}'s avatar`}
-                  className={styles.avatar}
-                />
-                <div className={styles.content}>
-                  <div className={styles.text}>
-                    <span className={styles.username}>{notification.user}</span>
-                    <span className={styles.action}> {notification.action}</span>
-                    <span className={styles.time}> {notification.time}</span>
+          {loading ? (
+            <div className={styles.loading}>Loading notifications...</div>
+          ) : notifications.length === 0 ? (
+            <div className={styles.empty}>No notifications yet</div>
+          ) : (
+            <div className={styles.section}>
+              <h3 className={styles.sectionTitle}>Recent</h3>
+
+              {notifications.map((notification) => (
+                <div key={notification._id} className={styles.notificationItem}>
+                  <img
+                    src={notification.sender?.profile?.photo || 'ichChat.jpg'}
+                    alt={`${notification.sender?.username}'s avatar`}
+                    className={styles.avatar}
+                  />
+                  <div className={styles.content}>
+                    <div className={styles.text}>
+                      <span className={styles.username}>{notification.sender?.username || 'Unknown'}</span>
+                      <span className={styles.action}> {getActionText(notification.type)}</span>
+                      <span className={styles.time}> {formatTime(notification.createdAt)}</span>
+                    </div>
                   </div>
+                  {notification.post?.image && (
+                    <img
+                      src={notification.post.image}
+                      alt="Post thumbnail"
+                      className={styles.postThumbnail}
+                    />
+                  )}
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </aside>
     </div>,

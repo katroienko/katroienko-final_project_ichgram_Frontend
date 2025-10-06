@@ -5,10 +5,10 @@
 }
 
 .postsGrid{
-    margin-left: 77px;
+    margin-left: 50px;
     /* width: 1195px; */
-    
-    border: 2px solid red;
+
+    /* border: 2px solid red; */
     
     display: grid;
     /* grid-template-columns: repeat(auto-fit, minmax(404px, 1fr)); */
@@ -21,7 +21,7 @@
   /* margin-left: var(--sidebar-w, 244px); */
    /* відступ під ширину Sidebar */
   /* min-height: 100vh; */
-  padding: 24px 16px;                 
+  /* padding: 24px 16px;                  */
     /* як зручно */
 }
 
