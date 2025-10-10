@@ -3,6 +3,8 @@ import { useEffect, useRef } from "react";
 function MessageList({ messages, currentUserId, selectedUser, currentUserProfile, styles }) {
   const messagesEndRef = useRef(null);
 
+  console.log(styles);
+  
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };

@@ -1,0 +1,282 @@
+.interstsGalleryWrapper {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 317px);
+    /* 3 колонки по 317px */
+    grid-auto-rows: 317px;
+    /* висота рядка 317px */
+    gap: 5px;
+}
+
+.tall {
+  grid-row: span 2;
+}
+/* модифікатори */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  width: 317px;
+  height: 317px;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .25s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+   /* обрізати, але без спотворень */
+
+.loadingMessage,
+.emptyMessage,
+.imagePlaceholder,
+.imageError {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  min-height: 200px;
+}
+
+.imagePlaceholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f0f0f0;
+  font-size: 14px;
+}
+
+.imageError {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffebee;
+  color: #c62828;
+  font-size: 14px;
+}
+
+.loadingMessage {
+  grid-column: 1 / -1;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.emptyMessage {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  color: #999;
+}
+
+/* Modal content styles */
+.igModalShell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  background: #fff;
+}
+
+.igViewer {
+  background: #000;
+  display: grid;
+  place-items: center;
+}
+
+.igViewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.igSidebar {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-left: 1px solid #eaeaea;
+  min-width: 0;
+  background: #fff;
+}
+
+.igHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.igAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+.igAuthorBlock {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.igAuthor {
+  font-weight: 700;
+}
+
+.igMeta {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.igComments {
+  overflow: auto;
+  padding: 12px 16px;
+  line-height: 1.5;
+}
+
+.igCaption {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.igFooter {
+  border-top: 1px solid #eee;
+  padding: 8px 16px 12px;
+  display: grid;
+  gap: 6px;
+  background: #fff;
+}
+
+.igActions {
+  display: flex;
+  gap: 10px;
+}
+
+.igActions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.igSave {
+  margin-left: auto;
+}
+
+.igLikes {
+  font-weight: 600;
+}
+
+.igAddComment {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.igAddComment input {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 8px 0;
+  outline: none;
+}
+
+.igPostBtn {
+  border: none;
+  background: transparent;
+  color: #0095f6;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.commentsList {
+  margin-top: 12px;
+}
+
+.comment {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.comment p {
+  margin: 0;
+  flex: 1;
+}
+
+.deleteComment {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+}
+
+.deleteComment:hover {
+  color: #dc2626;
+}
+
+.liked {
+  color: #ef4444;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.closeButton {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.1);
+  color: #666;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+   /* адаптив під планшети та мобільні */
+@media (max-width: 900px) {
+  .interstsGalleryWrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .igModalShell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .igSidebar {
+    border-left: none;
+    border-top: 1px solid #eee;
+  }
+}
+
+@media (max-width: 600px) {
+  .interstsGalleryWrapper {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+}

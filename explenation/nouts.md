@@ -10,6 +10,9 @@ max@gmail.com
 Maximilian Shmidt
 123456B+
 
+nic@gmail.com
+Nikolas White
+123456B+
 
 щоб в закладці був опис сторінки
 
